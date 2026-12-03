@@ -30,3 +30,6 @@ mono_crash.*.json
 # Godot git plugin binaries and generated caches
 addons/godot-git-plugin/
 *.unwrap_cache
+
+# Folders
+docs/
