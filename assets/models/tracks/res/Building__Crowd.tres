@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bx5j6dyxe66t6"]
+
+[ext_resource type="Texture2D" uid="uid://chq6wcaoh4h8" path="res://assets/models/tracks/neon/neon_T11_CRD.png" id="1_1w5sf"]
+
+[resource]
+resource_name = "Building__Crowd"
+cull_mode = 2
+albedo_texture = ExtResource("1_1w5sf")
+metadata/_gltf_primary_texture_coord = 0

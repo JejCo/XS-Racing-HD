@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://l1f2mwm65scj"]
+
+[ext_resource type="Texture2D" uid="uid://brhpt2flny88t" path="res://assets/models/tracks/neon/neon_T11RKBRN.png" id="1_prri4"]
+
+[resource]
+resource_name = "Building__Rck_Wl_03"
+cull_mode = 2
+albedo_texture = ExtResource("1_prri4")
+metadata/_gltf_primary_texture_coord = 0

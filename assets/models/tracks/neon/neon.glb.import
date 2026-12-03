@@ -1,0 +1,423 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://drhpp20v4xssr"
+path="res://.godot/imported/neon.glb-e9af62481a80ba7c01077b0780dce4f7.scn"
+
+[deps]
+
+source_file="res://assets/models/tracks/neon/neon.glb"
+dest_files=["res://.godot/imported/neon.glb-e9af62481a80ba7c01077b0780dce4f7.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=false
+meshes/light_baking=3
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=120.0
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=1
+materials/extract_format=0
+materials/extract_path="res://assets/models/tracks/.tres"
+_subresources={
+"materials": {
+"Building__Bld_Windows": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Bld_Windows.tres",
+"use_external/path": "uid://uwlxxe4n61tt"
+},
+"Building__Bldg_Plain_SQuare": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Bldg_Plain_SQuare.tres",
+"use_external/path": "uid://be1g5fpi7kceh"
+},
+"Building__Bldgn_Grey_Wl_lit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Bldgn_Grey_Wl_lit.tres",
+"use_external/path": "uid://dqj514nl71gxt"
+},
+"Building__Bldng_Grey_Wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Bldng_Grey_Wall.tres",
+"use_external/path": "uid://dt04r8kr00h7g"
+},
+"Building__Crowd": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Crowd.tres",
+"use_external/path": "uid://bx5j6dyxe66t6"
+},
+"Building__Cyan_lits": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Cyan_lits.tres",
+"use_external/path": "uid://dhywqikxkqq12"
+},
+"Building__Drk_blue_lits": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Drk_blue_lits.tres",
+"use_external/path": "uid://cmbnim0jdvcar"
+},
+"Building__Finish_line_sign": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Finish_line_sign.tres",
+"use_external/path": "uid://cg2hwju2ddsv3"
+},
+"Building__Frito_Sign": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Frito_Sign.tres",
+"use_external/path": "uid://5nn4tbb4ffei"
+},
+"Building__Lt_Bulb": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Lt_Bulb.tres",
+"use_external/path": "uid://ctaas5mpvkk4m"
+},
+"Building__Lt_blue_lits": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Lt_blue_lits.tres",
+"use_external/path": "uid://imkxyycnuw21"
+},
+"Building__Neon_1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Neon_1.tres",
+"use_external/path": "uid://cjs1h25c1yptc"
+},
+"Building__Neon_2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Neon_2.tres",
+"use_external/path": "uid://cvrvy0nve7yds"
+},
+"Building__Neon_3": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Neon_3.tres",
+"use_external/path": "uid://day1x73wgvvdc"
+},
+"Building__Pepsi_Racing": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Pepsi_Racing.tres",
+"use_external/path": "uid://esqof76qixpt"
+},
+"Building__RckWl_01": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__RckWl_01.tres",
+"use_external/path": "uid://dc1tgf0tep43f"
+},
+"Building__Rck_Wl_02": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Rck_Wl_02.tres",
+"use_external/path": "uid://be5rl23m7k2hr"
+},
+"Building__Rck_Wl_03": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Rck_Wl_03.tres",
+"use_external/path": "uid://l1f2mwm65scj"
+},
+"Building__Rck_Wl_04": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Rck_Wl_04.tres",
+"use_external/path": "uid://parbvukbk4r1"
+},
+"Building__Tek_01": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_01.tres",
+"use_external/path": "uid://drmysbiytgr2a"
+},
+"Building__Tek_02": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_02.tres",
+"use_external/path": "uid://b6s6q0ttsbwfg"
+},
+"Building__Tek_rk_01": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_rk_01.tres",
+"use_external/path": "uid://cyd6ylchunvfd"
+},
+"Building__Tek_rk_02": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_rk_02.tres",
+"use_external/path": "uid://b2etx0tdhm6ej"
+},
+"Building__Tek_rk_03": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_rk_03.tres",
+"use_external/path": "uid://daki7k6i2adsp"
+},
+"Building__Tek_rk_04": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tek_rk_04.tres",
+"use_external/path": "uid://cx35i3r0n8qjt"
+},
+"Building__Tun_Lite": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tun_Lite.tres",
+"use_external/path": "uid://dvmt4t3txi1nq"
+},
+"Building__Tun_UnLit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tun_UnLit.tres",
+"use_external/path": "uid://mk6j8ltslyxd"
+},
+"Building__Tun_Wal_Unlit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tun_Wal_Unlit.tres",
+"use_external/path": "uid://dmpd2m1to3ud5"
+},
+"Building__Tun_Wl_UnLit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Tun_Wl_UnLit.tres",
+"use_external/path": "uid://cvl61hsj2sg3u"
+},
+"Building__Underpass_light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Underpass_light.tres",
+"use_external/path": "uid://bit8q15ffpiix"
+},
+"Building__Yellow_Lts": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Building__Yellow_Lts.tres",
+"use_external/path": "uid://3i7bgbkwvn3k"
+},
+"Fin_Line_track_surf": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Fin_Line_track_surf.tres",
+"use_external/path": "uid://2165s4g6jagb"
+},
+"Track__Track_Center.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Track__Track_Center.002.tres",
+"use_external/path": "uid://1qud6q2g0wrl"
+},
+"Track__Track_Edge.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/tracks/res/Track__Track_Edge.002.tres",
+"use_external/path": "uid://ivgvukckruh2"
+}
+},
+"nodes": {
+"PATH:Canyon_Walls_Building": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Finish_Line_Building": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Ground_9__Building": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Wall_Section_0__Building": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_Bridge_01_0-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_0-2__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_1-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_1-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_1-2__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_2-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_2-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_2-2__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_3-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_3-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_01_3-2__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_03_0-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_03_0-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_03_1-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_03_1-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_04_0-0__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_04_0-1__Building": {
+"generate/physics": true
+},
+"PATH:_Bridge_04_0-2__Building": {
+"generate/physics": true
+},
+"PATH:_Track_jump_01_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_Track_jumps_07_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_Wall_01_0-0__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_0-1__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_1-0__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_1-1__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_2-1__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_2-2__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_3-1__Building": {
+"generate/physics": true
+},
+"PATH:_Wall_01_3-2__Building": {
+"generate/physics": true
+},
+"PATH:_track_0-0__Track_002": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_0-1__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_1-0__Track_003": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_1-1__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_1-2__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_2-0__Track_002": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_2-1__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_2-2__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_2-3__Track_002": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_3-0__Track_003": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_3-1__Track_003": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_3-2__Track_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_3-3__Track_003": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_Start_Finish_line01_Fin_Line_track_surf": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_01_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_02_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_03_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_04_03__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_05_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_track_jumps_06_3__Track": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_wall_0-0__Building": {
+"generate/physics": true
+},
+"PATH:_wall_0-1__Building": {
+"generate/physics": true
+},
+"PATH:_wall_0-2__Building": {
+"generate/physics": true
+},
+"PATH:_wall_1-0__Building": {
+"generate/physics": true
+},
+"PATH:_wall_1-1__Building": {
+"generate/physics": true
+},
+"PATH:_wall_2-0__Building": {
+"generate/physics": true
+},
+"PATH:_wall_2-1__Building": {
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ck26tsv1qhx0d"]
+
+[ext_resource type="Shader" uid="uid://ceu7g3mo4ld84" path="res://scripts/env/nightsky.gdshader" id="1_mvwg3"]
+[ext_resource type="PackedScene" uid="uid://dj4xdv16wqbe2" path="res://scenes/cars/alien.tscn" id="2_j82oe"]
+[ext_resource type="PackedScene" uid="uid://bupiyhyrkiv3b" path="res://assets/models/objects/startfinish/startfinish.glb" id="3_q0rer"]
+[ext_resource type="PackedScene" uid="uid://dc30vgig6cp5r" path="res://assets/models/objects/bebpisroad/bepisr.glb" id="4_y1xfe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6lcf"]
+shader = ExtResource("1_mvwg3")
+shader_parameter/zenith_color = Color(0.01, 0.015, 0.06, 1)
+shader_parameter/horizon_color = Color(0.06, 0.09, 0.2, 1)
+shader_parameter/ground_color = Color(0.005, 0.007, 0.015, 1)
+shader_parameter/horizon_falloff = 1.2
+shader_parameter/star_density = 140.3310061907225
+shader_parameter/star_amount = 0.66400003154
+shader_parameter/star_brightness = 1.9690000935275
+shader_parameter/twinkle_speed = 2.0550000976125
+shader_parameter/twinkle_strength = 0.6210000294975
+shader_parameter/band_normal = Vector3(0.3, 0.8, 0.5)
+shader_parameter/band_color = Color(0.35, 0.3, 0.6, 1)
+shader_parameter/band_intensity = 0.9250000439375
+shader_parameter/band_width = 12.0330005240675
+shader_parameter/moon_direction = Vector3(0.4, -0.01, -0.75)
+shader_parameter/moon_color = Color(0.9, 0.93, 1, 1)
+shader_parameter/moon_size = 0.03200000082147999
+shader_parameter/moon_glow = 0.346000016435
+
+[sub_resource type="Sky" id="Sky_c3ovu"]
+sky_material = SubResource("ShaderMaterial_m6lcf")
+
+[sub_resource type="Environment" id="Environment_gdeyp"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_c3ovu")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gdeyp"]
+size = Vector2(5000, 5000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3ovu"]
+size = Vector3(5000, 16.964478, 4828.3813)
+
+[node name="Node3D" type="Node3D" unique_id=28760596]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1722517173]
+environment = SubResource("Environment_gdeyp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1813512524]
+transform = Transform3D(0.8844617, 0.014272082, 0.46639442, 0, -0.9995321, 0.030586565, 0.46661276, -0.027052645, -0.88404787, 0, 250, 0)
+light_energy = 0.116
+light_angular_distance = 35.73
+light_specular = 0.0
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1914059519]
+mesh = SubResource("PlaneMesh_gdeyp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=865573432]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=575994274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.408386, -85.809326)
+shape = SubResource("BoxShape3D_c3ovu")
+
+[node name="car" parent="." unique_id=986200904 instance=ExtResource("2_j82oe")]
+transform = Transform3D(-0.93337554, 0, -0.35890117, 0, 1, 0, 0.35890117, 0, -0.93337554, 115.815125, 8.558924, 355.9605)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=959622633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.732094, 0)
+light_color = Color(1, 0, 0.90971565, 1)
+light_energy = 6.467
+light_indirect_energy = 4.538
+light_volumetric_fog_energy = 0.0
+light_size = 2.0
+light_specular = 0.402
+omni_range = 18.959982
+
+[node name="OBJECTS" type="Node" parent="." unique_id=178275312]
+
+[node name="startfinish" parent="." unique_id=1364746837 instance=ExtResource("3_q0rer")]
+transform = Transform3D(0.413972, 0, -0.9102896, 0, 1, 0, 0.9102896, 0, 0.413972, 0, 0, 0)
+
+[node name="bepisr" parent="." unique_id=1885309266 instance=ExtResource("4_y1xfe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 682.3316, 0.87610054, -378.6586)

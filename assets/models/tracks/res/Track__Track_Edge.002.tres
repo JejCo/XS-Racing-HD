@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ivgvukckruh2"]
+
+[ext_resource type="Texture2D" uid="uid://da6vtmpaqkrpm" path="res://assets/models/tracks/neon/neon_T11TK00.png" id="1_x7bge"]
+
+[resource]
+resource_name = "Track__Track_Edge.002"
+cull_mode = 2
+albedo_texture = ExtResource("1_x7bge")
+metallic_specular = 0.0
+roughness = 0.8
+metadata/_gltf_primary_texture_coord = 0

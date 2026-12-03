@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b0806p3voyt33"]
+
+[ext_resource type="PackedScene" uid="uid://cb2ycqitfmowc" path="res://assets/models/tracks/future/future.glb" id="1_pwlmk"]
+
+[node name="Node3D" type="Node3D" unique_id=1794982552]
+
+[node name="future" parent="." unique_id=1610204256 instance=ExtResource("1_pwlmk")]

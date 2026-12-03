@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cx35i3r0n8qjt"]
+
+[ext_resource type="Texture2D" uid="uid://dlu26ymmhhsgb" path="res://assets/models/tracks/neon/neon_T11TK01.png" id="1_plbem"]
+
+[resource]
+resource_name = "Building__Tek_rk_04"
+cull_mode = 2
+albedo_texture = ExtResource("1_plbem")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,151 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cafgarfnxem7q"
+path="res://.godot/imported/skidpad.glb-4b113da8a41c40b09796144d146fff37.scn"
+
+[deps]
+
+source_file="res://assets/models/tracks/skidpad/skidpad.glb"
+dest_files=["res://.godot/imported/skidpad.glb-4b113da8a41c40b09796144d146fff37.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:Post_Pole": {
+"generate/physics": true
+},
+"PATH:_SkidPad_0-0__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_0-1__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_0-2__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_0-3__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_1-0__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_1-1__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_1-2__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_1-3__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_2-0__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_2-1__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_2-2__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_2-3__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_3-0__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_3-1__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_3-2__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_SkidPad_3-3__Skid_Pad": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_Skrim_0-0__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_0-1__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_0-2__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_0-3__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_1-0__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_1-3__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_2-0__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_2-3__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_3-0__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_3-1__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_3-2__Skrim": {
+"generate/physics": true
+},
+"PATH:_Skrim_3-3__Skrim": {
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

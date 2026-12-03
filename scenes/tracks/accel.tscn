@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cin7fea14sarw"]
+
+[ext_resource type="PackedScene" uid="uid://bryahhsuyvnl7" path="res://assets/models/tracks/S711/accel.glb" id="1_yr8yw"]
+
+[node name="Node3D" type="Node3D" unique_id=816923717]
+
+[node name="accel" parent="." unique_id=246247964 instance=ExtResource("1_yr8yw")]

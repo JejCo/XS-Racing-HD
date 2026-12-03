@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://lygcv4hprwe2"]
+
+[ext_resource type="PackedScene" uid="uid://fdctdp6ep6k" path="res://assets/models/tracks/ppsi2k/ppsi2k.glb" id="1_mdy74"]
+
+[node name="Node3D" type="Node3D" unique_id=498034556]
+
+[node name="ppsi2k" parent="." unique_id=26779550 instance=ExtResource("1_mdy74")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00895071, 0, 0.0028316975)

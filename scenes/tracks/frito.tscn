@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cayf7r8n8eb3h"]
+
+[ext_resource type="PackedScene" uid="uid://dsovdc2qf445e" path="res://assets/models/tracks/frito/frito.glb" id="1_7n16y"]
+
+[node name="Node3D" type="Node3D" unique_id=1731759445]
+
+[node name="frito" parent="." unique_id=832509713 instance=ExtResource("1_7n16y")]

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dj4xdv16wqbe2"]
+
+[ext_resource type="Script" uid="uid://di3k5p5clk8t2" path="res://scripts/car/alien.gd" id="1_5xddv"]
+[ext_resource type="PackedScene" uid="uid://dj78bn75vc0kj" path="res://assets/models/cars/alien/alien.glb" id="1_ial0w"]
+[ext_resource type="PackedScene" uid="uid://b1y2xc5o3g1ct" path="res://assets/models/cars/wheels/wheel.glb" id="2_o1y07"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
+size = Vector3(20.915924, 9.161133, 38.907104)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gdeyp"]
+height = 3.1867676
+radius = 3.6811523
+
+[node name="Node3D" type="Node3D" unique_id=986200904]
+
+[node name="VehicleBody3D" type="VehicleBody3D" parent="." unique_id=592116749]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.009804606, -1.1920929e-07, -0.017947435)
+engine_force = 133.79
+steering = 0.09477138
+script = ExtResource("1_5xddv")
+mass_kg = 558.0
+peak_torque_nm = 580.0
+idle_rpm = 4560.0
+max_rpm = 8500.0
+low_end_torque = 0.32
+drivetrain_efficiency = 1.875
+power_multiplier = 5.635
+max_speed_kmh = 357.985
+reverse_max_speed_kmh = 125.0
+automatic = false
+friction_slip = 9.63
+front_grip_multiplier = 1.26
+power_oversteer = 0.27
+traction_control_threshold = 0.25
+traction_control_strength = 0.16
+boost_enabled = false
+
+[node name="Camera3D" type="Camera3D" parent="VehicleBody3D" unique_id=1782372950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009804606, 17.558643, 31.918102)
+fov = 102.12027
+
+[node name="alien" parent="VehicleBody3D" unique_id=1526451471 instance=ExtResource("1_ial0w")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D" unique_id=1766746680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2504731, 5.602051, -0.85223365)
+shape = SubResource("BoxShape3D_gdeyp")
+
+[node name="FRW" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=40251583]
+transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 12.519445, 1.6009423, 10.27173)
+steering = 0.09477138
+use_as_traction = true
+
+[node name="fr" parent="VehicleBody3D/FRW" unique_id=218303905 instance=ExtResource("2_o1y07")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05649185, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="VehicleBody3D/FRW/fr" unique_id=2015091461]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D/FRW/fr/RigidBody3D" unique_id=289794963]
+transform = Transform3D(-1.3113416e-07, 1, -4.3711378e-08, -8.742278e-08, -4.371139e-08, -1, -1, -1.3113416e-07, 8.7422784e-08, 0.01965332, 0, 0.030184746)
+shape = SubResource("CylinderShape3D_gdeyp")
+
+[node name="FLW" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=211671373]
+transform = Transform3D(1, 0, -3.496911e-07, 0, 1, 0, 3.496911e-07, 0, 1, -12.480555, 1.6009423, 10.271727)
+steering = 0.09477138
+use_as_traction = true
+
+[node name="fl" parent="VehicleBody3D/FLW" unique_id=39577798 instance=ExtResource("2_o1y07")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05649185, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="VehicleBody3D/FLW/fl" unique_id=2020367042]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D/FLW/fl/RigidBody3D" unique_id=1903067217]
+transform = Transform3D(-1.3113416e-07, 1, -4.3711378e-08, -8.742278e-08, -4.371139e-08, -1, -1, -1.3113416e-07, 8.7422784e-08, 0.01965332, 0, 0.030184746)
+shape = SubResource("CylinderShape3D_gdeyp")
+
+[node name="RRW" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1123763412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.480553, 1.6009423, -11.566945)
+engine_force = 133.79
+use_as_steering = true
+wheel_friction_slip = 1.0
+
+[node name="rr" parent="VehicleBody3D/RRW" unique_id=690941807 instance=ExtResource("2_o1y07")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32505417, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="VehicleBody3D/RRW/rr" unique_id=388428992]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D/RRW/rr/RigidBody3D" unique_id=1043091244]
+transform = Transform3D(-1.3113416e-07, 1, -4.3711378e-08, -8.742278e-08, -4.371139e-08, -1, -1, -1.3113416e-07, 8.7422784e-08, 0.01965332, 0, 0.030184746)
+shape = SubResource("CylinderShape3D_gdeyp")
+
+[node name="RLW" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1563701401]
+transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 12.519447, 1.6009423, -11.566943)
+engine_force = 133.79
+use_as_steering = true
+
+[node name="rl" parent="VehicleBody3D/RLW" unique_id=426403627 instance=ExtResource("2_o1y07")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15641022, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="VehicleBody3D/RLW/rl" unique_id=1826131056]
+mass = 0.01
+gravity_scale = 0.17
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D/RLW/rl/RigidBody3D" unique_id=214219847]
+transform = Transform3D(-1.3113416e-07, 1, -4.3711378e-08, -8.742278e-08, -4.371139e-08, -1, -1, -1.3113416e-07, 8.7422784e-08, 0.01965332, 0, 0.030184746)
+shape = SubResource("CylinderShape3D_gdeyp")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="VehicleBody3D" unique_id=1881694400]
+transform = Transform3D(1, 5.4640283e-09, 1.7092106e-10, -5.4640283e-09, 0.9980449, 0.0625012, 1.7092106e-10, -0.0625012, 0.9980449, -7.528532, 1.8330364, -18.78861)
+spot_range = 37.350613
+spot_angle = 11.417628
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="VehicleBody3D" unique_id=1357105138]
+transform = Transform3D(1, 5.4640283e-09, 1.7092106e-10, -5.4640283e-09, 0.9980449, 0.0625012, 1.7092106e-10, -0.0625012, 0.9980449, 6.471468, 1.8330364, -18.78861)
+spot_range = 37.350613
+spot_angle = 11.417628

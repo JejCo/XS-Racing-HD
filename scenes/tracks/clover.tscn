@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dxhjdilbw3cs5"]
+
+[ext_resource type="PackedScene" uid="uid://bdup6nrhkv54o" path="res://assets/models/tracks/S711/clover.glb" id="1_sjk0q"]
+
+[node name="Node3D" type="Node3D" unique_id=1951284649]
+
+[node name="clover" parent="." unique_id=689420254 instance=ExtResource("1_sjk0q")]

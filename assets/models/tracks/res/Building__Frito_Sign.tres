@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://5nn4tbb4ffei"]
+
+[ext_resource type="Texture2D" uid="uid://3xc5d2y1bk1x" path="res://assets/models/tracks/neon/neon_T11_P&DP.png" id="1_xqb40"]
+
+[resource]
+resource_name = "Building__Frito_Sign"
+cull_mode = 2
+albedo_texture = ExtResource("1_xqb40")
+metadata/_gltf_primary_texture_coord = 0

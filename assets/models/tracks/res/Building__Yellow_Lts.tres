@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3i7bgbkwvn3k"]
+
+[ext_resource type="Texture2D" uid="uid://dwkvh2ijctwov" path="res://assets/models/tracks/neon/neon_T11BLD01.png" id="1_oaac2"]
+
+[resource]
+resource_name = "Building__Yellow_Lts"
+cull_mode = 2
+albedo_texture = ExtResource("1_oaac2")
+metadata/_gltf_primary_texture_coord = 0

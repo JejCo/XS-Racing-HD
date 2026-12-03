@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://2ibwvebiprdm"]
+
+[ext_resource type="Script" uid="uid://mq2mb1ddx6jx" path="res://scripts/player/leaderboard_row.gd" id="1_abur0"]
+[ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="2_fqels"]
+
+[node name="Control" type="Control" unique_id=949377366]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeaderboardRow" type="HBoxContainer" parent="." unique_id=821288999]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -667.5
+offset_right = 667.5
+offset_bottom = 171.0
+grow_horizontal = 2
+script = ExtResource("1_abur0")
+
+[node name="Rank" type="Label" parent="LeaderboardRow" unique_id=161586307]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0.7933669, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_fqels")
+theme_override_font_sizes/font_size = 125
+text = "rank"
+
+[node name="PlayerName" type="Label" parent="LeaderboardRow" unique_id=2085816034]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77132785, 1, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_fqels")
+theme_override_font_sizes/font_size = 125
+text = "player_name"
+
+[node name="Time" type="Label" parent="LeaderboardRow" unique_id=1737445029]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0.012731552, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_fqels")
+theme_override_font_sizes/font_size = 125
+text = "time"
