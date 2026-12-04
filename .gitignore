@@ -32,4 +32,4 @@ addons/godot-git-plugin/
 *.unwrap_cache
 
 # Folders
-docs/
+# docs/
