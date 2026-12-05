@@ -1,0 +1,61 @@
+### 32bit_bailey 
+remake models
+upscale textures 
+make models capable of deformation 
+
+### HWTschuyiaNathan 
+re dub jeff audio files 
+
+
+### Voljesvol
+sfx 
+music
+engine 
+edit re dubbed voicelines
+
+### Jeeves
+world physics
+car phys 
+main game scripting 
+track maps 
+
+
+
+
+###################
+
+player is rewarded a secret car with the code - nodrogffej
+
+
+
+
+
+
+###### CHEATS    // own cheats will be implimented this is just a note of original cheats
+
+Track Specific Cheats
+all of these cheats must be accessed from the Track Selection Menu
+1. Open all tracks = FreeDrive (EXCEPT Pepsi Planet)
+2. Open Pepsi Planet = freeride
+
+Car Specific Cheats
+all of these cheats must be accessed from the Car Selection Menu
+3. Open X-Wave (Alien) = widebody
+4. Open Wraith = wildone
+5. get Jeff's Car = redfury
+6. Open field for Wraith = wildoneopen
+7. Open field for X-Wave = widebodyopen
+
+Game Play Cheats
+8.Race Jeff one-on-one on any track = takemeon
+In championship mode only
+9. Open championship mode to player set laps = lapset
+Implemented at car selection menu
+10. Put Jeff in arcade mode = comeplay
+Arcade mode only
+11. Player car does not flip = grounded
+Implement at any time during the race
+12. No body damage for player = reckless
+Implemented any time during the race
+13. No wings = clipped
+Implemented any time during the race
