@@ -1,0 +1,80 @@
+// Shader (all shader commands start with the sha_ prefix)
+sha_
+
+
+// Player (all player commands start with the pla_ prefix)
+draw_pos  // set to 1 or 0 to either hide or display position on screen 
+
+
+// Env (all enviroment commands start with the env_ prefix "env_draw_fps 1")
+draw_fps  // set to 1 or 0 to either hide or display frames per second 
+draw_hit_box // set to 1 or 0 to enable or disable a colored overlay for all hitboxes 
+
+// Audio (all audio commands start with the _aud prefix)
+
+
+// Ai (all ai commands start with the ai_ prefix) 
+ai_stop // pauses the ai's movement 
+ai_speed // input value between 0 and 100 to change the ai's movement speed 
+
+
+------------------------------------------------------------------
+
+
+GENERAL:
+    help                  // list all commands
+    help <command>        // show usage for one command
+    clear                 // clear console output
+    find <text>           // search commands by name
+    quit                  // exit the game
+
+SHADER:
+    sha_wireframe <0|1>        // wireframe rendering
+    sha_unshaded <0|1>         // disable lighting (flat colors)
+    sha_overdraw <0|1>         // overdraw debug view
+    sha_normals <0|1>          // normal buffer view
+    sha_reload                 // reload shaders from disk
+    sha_param <name> <value>   // set a shader uniform on the active material
+    sha_post <0|1>             // enable/disable post-processing
+
+PLAYER:
+    pla_draw_pos <0|1>         // show position on screen
+    pla_draw_speed <0|1>       // show speed readout
+    pla_draw_velocity <0|1>    // show velocity vector
+    pla_tp <x> <y> <z>         // teleport
+    pla_speed <value>          // set max speed
+    pla_gravity <value>        // override gravity
+    pla_god <0|1>              // disable collision damage
+    pla_reset                  // respawn at last checkpoint
+    pla_freecam <0|1>          // detach camera
+    pla_noclip <0|1>           // pass through geometry
+
+ENVIROMENT:
+    env_draw_fps <0|1>         // show FPS
+    env_draw_hitbox <0|1>      // colored overlay for all hitboxes
+    env_timescale <value>      // game speed (0.1 = slow-mo)
+    env_vsync <0|1>            // toggle vsync
+    env_maxfps <value>         // cap framerate (0 = uncapped)
+    env_draw_checkpoints <0|1> // show checkpoint triggers
+    env_draw_track_path <0|1>  // show racing line / AI path
+    env_reload                 // reload current scene
+    env_time <0-24>            // time of day, if you have a day cycle
+    env_fog <0|1>              // toggle fog
+
+AUDIO:
+    aud_volume <0-100>         // master volume
+    aud_music <0-100>          // music bus
+    aud_sfx <0-100>            // sfx bus
+    aud_mute <0|1>             // mute everything
+    aud_engine <0|1>           // toggle engine sound
+    aud_draw_sources <0|1>     // show positional audio sources
+
+AI:
+    ai_stop <0|1>              // pause AI movement (0 resumes)
+    ai_speed <0-100>           // AI speed
+    ai_spawn <n>               // spawn n AI cars
+    ai_clear                   // remove all AI cars
+    ai_draw_path <0|1>         // show each AI's target path
+    ai_draw_state <0|1>        // show AI state above each car
+    ai_difficulty <0-100>      // aggressiveness / skill
+    ai_target <name>           // make AI chase a specific car
