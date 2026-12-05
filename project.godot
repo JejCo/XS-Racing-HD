@@ -37,6 +37,7 @@ boot_splash/minimum_display_time=1500
 GameData="*res://scripts/player/game_data.gd"
 Profile="*res://scripts/player/profile.gd"
 Leaderboard="*res://scripts/player/leaderboard.gd"
+Console="*uid://c542bvjlmhcss"
 
 [display]
 
