@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ck26tsv1qhx0d"]
 
 [ext_resource type="Shader" uid="uid://ceu7g3mo4ld84" path="res://scripts/env/nightsky.gdshader" id="1_mvwg3"]
-[ext_resource type="PackedScene" uid="uid://dj4xdv16wqbe2" path="res://scenes/cars/alien.tscn" id="2_j82oe"]
 [ext_resource type="PackedScene" uid="uid://bupiyhyrkiv3b" path="res://assets/models/objects/startfinish/startfinish.glb" id="3_q0rer"]
 [ext_resource type="PackedScene" uid="uid://dc30vgig6cp5r" path="res://assets/models/objects/bebpisroad/bepisr.glb" id="4_y1xfe"]
 
@@ -29,9 +28,25 @@ shader_parameter/moon_glow = 0.346000016435
 sky_material = SubResource("ShaderMaterial_m6lcf")
 
 [sub_resource type="Environment" id="Environment_gdeyp"]
-background_mode = 1
-background_color = Color(1, 1, 1, 1)
+background_mode = 2
+background_color = Color(0.45703125, 0.45703125, 0.45703125, 1)
+background_energy_multiplier = 0.5
 sky = SubResource("Sky_c3ovu")
+ambient_light_source = 3
+ambient_light_energy = 3.79
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.05655242, 0.060408264, 0.06640625, 1)
+fog_light_energy = 2.39
+fog_sun_scatter = 0.09
+fog_density = 1.0
+fog_aerial_perspective = 1.0
+fog_height = -1024.0
+fog_height_density = 1.8551
+fog_depth_curve = 1.2311454
+fog_depth_begin = 0.0
+fog_depth_end = 1807.1
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gdeyp"]
 size = Vector2(5000, 5000)
@@ -59,9 +74,6 @@ mesh = SubResource("PlaneMesh_gdeyp")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=575994274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.408386, -85.809326)
 shape = SubResource("BoxShape3D_c3ovu")
-
-[node name="car" parent="." unique_id=986200904 instance=ExtResource("2_j82oe")]
-transform = Transform3D(-0.93337554, 0, -0.35890117, 0, 1, 0, 0.35890117, 0, -0.93337554, 115.815125, 8.558924, 355.9605)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=959622633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.732094, 0)

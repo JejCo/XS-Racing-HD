@@ -1,116 +1,265 @@
-
 extends VehicleBody3D
+## Arcade/sim car controller for VehicleBody3D.
+##
+## SETUP
+##   1. Attach this script to your VehicleBody3D node.
+##   2. Make the VehicleWheel3D nodes DIRECT children of it.
+##   3. Tick "Use As Steering" on the front wheels (the script reads this).
+##   4. Add the input actions listed under "Input Actions" in Project Settings > Input Map.
+##
+## QUICK TUNING GUIDE (what to change when the car feels wrong)
+##   Too slow / weak ........ raise Engine > Power Multiplier or Peak Torque Nm
+##   Top speed too low ...... raise Engine > Max Speed Kmh
+##   Wheels spin on launch .. raise Grip > Friction Slip, or turn on Traction Control
+##   Understeers (plows) .... raise Grip > Front Grip Multiplier
+##   Too twitchy / spins .... lower Steering > Max Steer Angle High Speed, raise Chassis > Yaw Stability
+##   Won't drift ............ lower Grip > Rear Grip Multiplier or Handbrake Rear Grip
+##   Rolls over easily ...... lower Chassis > Center Of Mass Offset (more negative Y), lower Suspension > Roll Influence
+##   Bouncy suspension ...... raise Suspension > Damping Compression / Relaxation
+##   Bottoms out ............ raise Suspension > Stiffness, or Suspension Travel
 
 signal gear_changed(new_gear: int)
 signal boost_changed(amount: float, capacity: float)
 
 enum Drivetrain { RWD, FWD, AWD }
 
+# =========================================================
+# INPUT ACTIONS
+# =========================================================
 @export_group("Input Actions")
-@export var action_accelerate: StringName = &"Accelerate"
-@export var action_brake: StringName = &"Brake"
-@export var action_handbrake: StringName = &"Handbrake"
-@export var action_shift_up: StringName = &"ShiftUp"
-@export var action_shift_down: StringName = &"ShiftDown"
-@export var action_boost: StringName = &"Boost"
-@export var action_turn_left: StringName = &"TurnLeft"
-@export var action_turn_right: StringName = &"TurnRight"
-@export var auto_register_turn_actions := true
 
+## Input Map action for the gas pedal.
+@export var action_accelerate: StringName = &"Accelerate"
+## Input Map action for the brake pedal (also reverses if Automatic Reverse is on).
+@export var action_brake: StringName = &"Brake"
+## Input Map action for the handbrake. Locks the rear wheels, used for drifting.
+@export var action_handbrake: StringName = &"Handbrake"
+## Input Map action to shift up (manual gearbox only).
+@export var action_shift_up: StringName = &"ShiftUp"
+## Input Map action to shift down (manual gearbox only).
+@export var action_shift_down: StringName = &"ShiftDown"
+## Input Map action for nitro/boost. Hold to use.
+@export var action_boost: StringName = &"Boost"
+## Input Map action for steering left.
+@export var action_turn_left: StringName = &"TurnLeft"
+## Input Map action for steering right.
+@export var action_turn_right: StringName = &"TurnRight"
+## If the turn actions don't exist yet, create them automatically (A / D keys and left stick).
+@export var auto_register_turn_actions := true
+## Optional: an Input Map action that shows/hides the debug overlay while playing. Leave empty to disable.
+@export var action_toggle_debug: StringName = &""
+
+# =========================================================
+# CHASSIS
+# =========================================================
 @export_group("Chassis")
-@export var mass_kg := 1000.0
+
+## Weight of the car. Heavier cars accelerate slower and are harder to turn.
+@export_range(100.0, 5000.0, 10.0, "or_greater", "suffix:kg") var mass_kg := 1000.0
+## Moves the center of gravity relative to the body. Lower Y (e.g. -0.5) = more stable, harder to flip. Higher = tippy.
 @export var center_of_mass_offset := Vector3(0.0, -0.3, 0.0)
-@export var linear_damping := 0.0
-@export var angular_damping_ground := 0.5
-@export var angular_damping_air := 2.0
+## Air resistance on the whole body, slows the car at all times. Usually leave at 0 (use Aero > Drag Coefficient instead).
+@export_range(0.0, 5.0, 0.01) var linear_damping := 0.0
+## Resistance to spinning while the wheels touch the ground. Higher = the car resists rotating, feels heavier and calmer.
+@export_range(0.0, 10.0, 0.05) var angular_damping_ground := 0.5
+## Resistance to spinning while airborne. Higher = the car stops tumbling in the air sooner.
+@export_range(0.0, 10.0, 0.05) var angular_damping_air := 2.0
+## Gently fights unwanted spinning (yaw) on the ground. 0 = off (loose, arcade drifting). 1+ = very stable, "on rails".
 @export_range(0.0, 3.0, 0.05) var yaw_stability := 0.0
+## Optional node that is shown while braking and hidden otherwise (assign your brake light mesh).
 @export var brake_lights: Node3D
 
+# =========================================================
+# ENGINE
+# =========================================================
 @export_group("Engine")
+
+## Which wheels receive power. RWD = rear (drifty), FWD = front (stable), AWD = all four (grippy).
 @export var drivetrain: Drivetrain = Drivetrain.RWD
-@export var peak_torque_nm := 250.0
-@export var idle_rpm := 900.0
-@export var peak_torque_rpm := 4500.0
-@export var max_rpm := 7000.0
+## Strongest twist the engine produces (at Peak Torque RPM). The main "how strong is the engine" number.
+@export_range(10.0, 2000.0, 5.0, "or_greater", "suffix:Nm") var peak_torque_nm := 250.0
+## Engine speed when the car is stopped.
+@export_range(500.0, 2000.0, 50.0, "suffix:rpm") var idle_rpm := 900.0
+## Engine speed where the engine is strongest.
+@export_range(1000.0, 12000.0, 50.0, "suffix:rpm") var peak_torque_rpm := 4500.0
+## Redline. The engine produces no power at this speed.
+@export_range(2000.0, 15000.0, 50.0, "suffix:rpm") var max_rpm := 7000.0
+## Power at idle compared to peak (0 to 1). Higher = strong pull from a standstill.
 @export_range(0.0, 1.0, 0.01) var low_end_torque := 0.55
+## Power at redline compared to peak (0 to 1). Higher = keeps pulling hard at high RPM.
 @export_range(0.0, 1.0, 0.01) var high_end_torque := 0.6
-@export var drivetrain_efficiency := 0.85
-@export var power_multiplier := 1.0
-@export var max_speed_kmh := 220.0
-@export var reverse_max_speed_kmh := 50.0
-@export var rpm_smoothing := 12.0
-@export var engine_brake_force := 3.0
+## Fraction of engine power that reaches the wheels (0 to 1). Lower = weaker car.
+@export_range(0.1, 1.0, 0.01) var drivetrain_efficiency := 0.85
+## Simple strength knob. 1 = normal, 2 = twice the force. Easiest way to make the car faster or slower.
+@export_range(0.1, 10.0, 0.05, "or_greater") var power_multiplier := 1.0
+## Speed limit going forward. The engine stops pushing above this.
+@export_range(20.0, 500.0, 1.0, "or_greater", "suffix:km/h") var max_speed_kmh := 220.0
+## Speed limit in reverse.
+@export_range(5.0, 200.0, 1.0, "suffix:km/h") var reverse_max_speed_kmh := 50.0
+## How quickly the RPM needle follows the wheels. Higher = snappier, lower = lazier.
+@export_range(1.0, 50.0, 0.5) var rpm_smoothing := 12.0
+## Slowing effect when you lift off the gas. Higher = the car slows down faster when coasting.
+@export_range(0.0, 30.0, 0.1) var engine_brake_force := 3.0
 
+# =========================================================
+# GEARBOX
+# =========================================================
 @export_group("Gearbox")
-@export var automatic := true
-@export var automatic_reverse := false
-@export var gear_ratios: Array[float] = [3.4, 2.3, 1.65, 1.25, 1.0, 0.82]
-@export var reverse_ratio := 3.2
-@export var final_drive := 3.5
-@export var shift_time := 0.2
-@export var auto_upshift_rpm := 6200.0
-@export var auto_downshift_rpm := 2800.0
 
+## ON = shifts gears for you. OFF = you shift with the Shift Up / Shift Down actions.
+@export var automatic := true
+## ON = pressing Brake while stopped switches to reverse by itself (automatic only).
+@export var automatic_reverse := false
+## One number per gear, 1st gear first. Big number = strong acceleration but low top speed. Add or remove entries to change the gear count.
+@export var gear_ratios: Array[float] = [3.4, 2.3, 1.65, 1.25, 1.0, 0.82]
+## Ratio used for reverse gear.
+@export_range(0.5, 10.0, 0.05) var reverse_ratio := 3.2
+## Extra multiplier applied to every gear. Higher = stronger acceleration, but the engine hits redline sooner.
+@export_range(0.5, 10.0, 0.05) var final_drive := 3.5
+## Time the engine cuts power during a gear change.
+@export_range(0.0, 1.0, 0.01, "suffix:s") var shift_time := 0.2
+## Automatic gearbox shifts UP when the engine passes this speed.
+@export_range(1000.0, 15000.0, 50.0, "suffix:rpm") var auto_upshift_rpm := 6200.0
+## Automatic gearbox shifts DOWN when the engine drops below this speed.
+@export_range(500.0, 10000.0, 50.0, "suffix:rpm") var auto_downshift_rpm := 2800.0
+
+# =========================================================
+# STEERING
+# =========================================================
 @export_group("Steering")
-@export_range(1.0, 60.0, 0.5) var max_steer_angle_low_speed := 32.0
-@export_range(1.0, 60.0, 0.5) var max_steer_angle_high_speed := 8.0
-@export var steer_reduce_speed_kmh := 160.0
+
+## Maximum wheel turn angle when slow or stopped.
+@export_range(1.0, 60.0, 0.5, "suffix:°") var max_steer_angle_low_speed := 32.0
+## Maximum wheel turn angle at high speed. Keep this small so the car doesn't spin out.
+@export_range(1.0, 60.0, 0.5, "suffix:°") var max_steer_angle_high_speed := 8.0
+## Speed at which steering has fully reduced to the high-speed angle.
+@export_range(10.0, 400.0, 1.0, "suffix:km/h") var steer_reduce_speed_kmh := 160.0
+## Shape of the reduction. 1 = even. Below 1 = steering shrinks early. Above 1 = stays wide, then shrinks late.
 @export_range(0.2, 3.0, 0.05) var steer_curve := 1.0
-@export var steer_speed := 3.0
-@export var steer_return_speed := 5.0
+## How fast the wheels turn toward your input. Higher = sharper response.
+@export_range(0.1, 20.0, 0.1) var steer_speed := 3.0
+## How fast the wheels return to center when you let go.
+@export_range(0.1, 20.0, 0.1) var steer_return_speed := 5.0
+## Auto-steers into a slide to help you catch drifts. 0 = off, 1 = strong help.
 @export_range(0.0, 2.0, 0.05) var countersteer_assist := 0.0
+## Ignore tiny stick movements below this amount (fixes controller drift).
 @export_range(0.0, 0.5, 0.01) var steering_deadzone := 0.05
 
+# =========================================================
+# BRAKES
+# =========================================================
 @export_group("Brakes")
-@export var brake_force := 40.0
-@export_range(0.0, 1.0, 0.01) var brake_bias := 0.6
-@export var handbrake_force := 60.0
 
+## Strength of the main brake.
+@export_range(0.0, 200.0, 0.5) var brake_force := 40.0
+## How much braking goes to the front wheels. 0.5 = even, 0.6 = more front (stable), lower = more rear (can spin).
+@export_range(0.0, 1.0, 0.01) var brake_bias := 0.6
+## Strength of the handbrake (acts on the rear wheels only).
+@export_range(0.0, 200.0, 0.5) var handbrake_force := 60.0
+
+# =========================================================
+# GRIP AND DRIFTING
+# =========================================================
 @export_group("Grip and Drifting")
-@export var friction_slip := 10.5
+
+## Base tyre grip for every wheel. Higher = sticks to the road, lower = slides on ice.
+@export_range(0.5, 50.0, 0.1) var friction_slip := 10.5
+## Multiplier on front tyre grip. Raise to fix understeer (car won't turn in).
 @export_range(0.1, 3.0, 0.01) var front_grip_multiplier := 1.0
+## Multiplier on rear tyre grip. Lower for easier drifting, raise for a planted rear.
 @export_range(0.1, 3.0, 0.01) var rear_grip_multiplier := 1.0
+## Rear grip left while the handbrake is held (0 = no grip, 1 = no change). Lower = easier to kick the rear out.
 @export_range(0.0, 1.0, 0.01) var handbrake_rear_grip := 0.35
-@export var handbrake_grip_response := 8.0
+## How quickly rear grip drops/returns when pulling or releasing the handbrake.
+@export_range(0.5, 30.0, 0.5) var handbrake_grip_response := 8.0
+## Rear grip lost when you press the gas (0 to 0.8). Higher = power oversteer, the rear slides when accelerating.
 @export_range(0.0, 0.8, 0.01) var power_oversteer := 0.1
+## Reduces power when the driven wheels spin, helping you accelerate cleanly.
 @export var traction_control := true
+## Grip level below which traction control kicks in. Higher = it intervenes earlier.
 @export_range(0.0, 1.0, 0.01) var traction_control_threshold := 0.6
+## How much power traction control removes when active. 1 = cuts almost all power.
 @export_range(0.0, 1.0, 0.01) var traction_control_strength := 0.7
 
+# =========================================================
+# SUSPENSION
+# =========================================================
 @export_group("Suspension")
-@export var rest_length := 0.15
-@export var suspension_travel := 0.2
-@export var stiffness_front := 45.0
-@export var stiffness_rear := 45.0
-@export var suspension_max_force := 6000.0
-@export var damping_compression := 0.83
-@export var damping_relaxation := 0.88
+
+## Length of the spring when the car is at rest (height of the car above the ground).
+@export_range(0.01, 1.0, 0.01, "suffix:m") var rest_length := 0.15
+## How far the wheel can move up and down from rest.
+@export_range(0.01, 1.0, 0.01, "suffix:m") var suspension_travel := 0.2
+## Front spring strength. Higher = stiffer, less body dive and roll.
+@export_range(1.0, 200.0, 0.5) var stiffness_front := 45.0
+## Rear spring strength. Higher = stiffer.
+@export_range(1.0, 200.0, 0.5) var stiffness_rear := 45.0
+## Maximum push each spring can deliver. Raise if the car sits too low or bottoms out when heavy.
+@export_range(100.0, 50000.0, 50.0, "or_greater") var suspension_max_force := 6000.0
+## Damping while the spring compresses (hitting a bump). Higher = firmer, less bouncy.
+@export_range(0.0, 2.0, 0.01) var damping_compression := 0.83
+## Damping while the spring extends (after a bump). Higher = settles faster.
+@export_range(0.0, 2.0, 0.01) var damping_relaxation := 0.88
+## How much the front tyres resist body roll in corners. Lower = more stable, higher = leans more.
 @export_range(0.0, 1.0, 0.01) var roll_influence_front := 0.1
+## How much the rear tyres resist body roll in corners. Lower = more stable, higher = leans more.
 @export_range(0.0, 1.0, 0.01) var roll_influence_rear := 0.1
 
+# =========================================================
+# AERO
+# =========================================================
 @export_group("Aero")
-@export var drag_coefficient := 0.35
-@export var downforce_coefficient := 0.8
 
+## Air resistance. Higher = lower top speed and more slowing when coasting.
+@export_range(0.0, 3.0, 0.01) var drag_coefficient := 0.35
+## Pushes the car into the road as it goes faster. Higher = more grip at speed.
+@export_range(0.0, 5.0, 0.01) var downforce_coefficient := 0.8
+
+# =========================================================
+# BOOST
+# =========================================================
 @export_group("Boost")
+
+## Turn the boost/nitro system on or off.
 @export var boost_enabled := true
-@export var boost_capacity := 100.0
-@export var boost_drain_per_sec := 30.0
-@export var boost_regen_per_sec := 10.0
-@export var boost_regen_delay := 1.5
-@export var boost_min_to_start := 15.0
-@export var boost_power_multiplier := 1.6
-@export var boost_extra_force := 3000.0
-@export var boost_speed_bonus_kmh := 40.0
+## Size of the boost tank.
+@export_range(1.0, 1000.0, 1.0, "or_greater") var boost_capacity := 100.0
+## How fast the tank empties while boosting (units per second).
+@export_range(0.0, 500.0, 0.5) var boost_drain_per_sec := 30.0
+## How fast the tank refills when not boosting (units per second).
+@export_range(0.0, 500.0, 0.5) var boost_regen_per_sec := 10.0
+## Wait after boosting before the tank starts refilling.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var boost_regen_delay := 1.5
+## Minimum fuel needed to start a boost (stops rapid on/off spamming).
+@export_range(0.0, 100.0, 1.0) var boost_min_to_start := 15.0
+## Engine force multiplier while boosting. 1.6 = 60 percent more power.
+@export_range(1.0, 5.0, 0.05) var boost_power_multiplier := 1.6
+## Extra forward shove added on top of engine power while boosting.
+@export_range(0.0, 20000.0, 50.0, "or_greater") var boost_extra_force := 3000.0
+## Extra top speed allowed while boosting.
+@export_range(0.0, 200.0, 1.0, "suffix:km/h") var boost_speed_bonus_kmh := 40.0
 
-@export_group("Debug")
+# =========================================================
+# TUNING / DEBUG
+# =========================================================
+@export_group("Tuning and Debug")
+
+## ON = re-applies all Chassis, Engine and Suspension values every frame. Turn on, run the game, and edit values in the Remote tab of the Scene dock to tune live. Turn off for release.
+@export var live_tuning := false
+## Master switch for all debug output.
 @export var debug_enabled := true
+## Show the debug text overlay on screen.
 @export var debug_on_screen := true
-@export var debug_in_console := true
-@export_range(0.1, 5.0, 0.1) var debug_interval := 0.5
-@export var debug_font_size := 13
+## Also print the debug text to the Output panel (can be very spammy).
+@export var debug_in_console := false
+## Seconds between debug updates.
+@export_range(0.1, 5.0, 0.1, "suffix:s") var debug_interval := 0.5
+## Text size of the on-screen debug overlay.
+@export_range(8, 48, 1) var debug_font_size := 13
 
-# Public state for HUDs.
+# =========================================================
+# PUBLIC STATE (read these from your HUD scripts)
+# =========================================================
 var gear := 1
 var rpm := 0.0
 var speed_ms := 0.0
@@ -119,6 +268,9 @@ var forward_speed := 0.0
 var boost_amount := 0.0
 var is_boosting := false
 
+# =========================================================
+# INTERNAL STATE
+# =========================================================
 var _wheels: Array[VehicleWheel3D] = []
 var _front: Array[VehicleWheel3D] = []
 var _rear: Array[VehicleWheel3D] = []
@@ -137,7 +289,6 @@ var _hb_factor := 0.0
 var _shift_timer := 0.0
 var _boost_regen_timer := 0.0
 
-# Debug variables.
 var _debug_timer := 0.0
 var _debug_canvas: CanvasLayer
 var _debug_label_left: Label
@@ -158,12 +309,13 @@ func _ready() -> void:
     _create_debug_overlay()
 
 
+## Pushes the exported values onto the body and wheels. Called automatically at start
+## (and every frame if Live Tuning is on). Call it yourself after changing values in code.
 func apply_settings() -> void:
     mass = mass_kg
     center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
     center_of_mass = center_of_mass_offset
     linear_damp = linear_damping
-    angular_damp = angular_damping_ground
 
     _traction.clear()
 
@@ -176,8 +328,7 @@ func apply_settings() -> void:
         w.suspension_max_force = suspension_max_force
         w.damping_compression = damping_compression
         w.damping_relaxation = damping_relaxation
-        w.wheel_roll_influence = roll_influence_front if is_front else roll_influence_rear
-        w.wheel_friction_slip = friction_slip
+        w.wheel_roll_influence = -roll_influence_front if is_front else -roll_influence_rear
 
         match drivetrain:
             Drivetrain.RWD:
@@ -192,6 +343,9 @@ func apply_settings() -> void:
 
 
 func _physics_process(delta: float) -> void:
+    if live_tuning:
+        apply_settings()
+
     _read_input()
     _update_speed(delta)
     _update_gearbox(delta)
@@ -222,6 +376,11 @@ func _read_input() -> void:
         _steer_input = 0.0
 
     _boost_held = Input.is_action_pressed(action_boost)
+
+    if action_toggle_debug != &"" and InputMap.has_action(action_toggle_debug):
+        if Input.is_action_just_pressed(action_toggle_debug):
+            debug_enabled = not debug_enabled
+            _debug_timer = 0.0
 
 
 func _ensure_action(action: StringName, key: Key, axis_value: float) -> void:
@@ -263,12 +422,12 @@ func _collect_wheels() -> void:
         push_warning("CarController: no VehicleWheel3D direct children found.")
 
     if _front.is_empty():
-        push_warning("CarController: no steering wheels found.")
+        push_warning("CarController: no steering wheels found. Tick 'Use As Steering' on the front wheels.")
 
 
 # ---------------------------------------------------------
 # SPEED AND RPM
-# Vehicle's visible forward direction is local +Z.
+# The car's visible forward direction is local +Z.
 # ---------------------------------------------------------
 
 func _update_speed(delta: float) -> void:
@@ -542,9 +701,7 @@ func _update_grip(delta: float) -> void:
     )
 
     for wheel in _front:
-        wheel.wheel_friction_slip = (
-            friction_slip * front_grip_multiplier
-        )
+        wheel.wheel_friction_slip = friction_slip * front_grip_multiplier
 
     for wheel in _rear:
         wheel.wheel_friction_slip = friction_slip * rear_multiplier
@@ -569,18 +726,11 @@ func _update_boost(delta: float) -> void:
     var previous_amount := boost_amount
 
     if is_boosting:
-        boost_amount = maxf(
-            boost_amount - boost_drain_per_sec * delta,
-            0.0
-        )
-
+        boost_amount = maxf(boost_amount - boost_drain_per_sec * delta, 0.0)
         _boost_regen_timer = boost_regen_delay
 
     else:
-        _boost_regen_timer = maxf(
-            _boost_regen_timer - delta,
-            0.0
-        )
+        _boost_regen_timer = maxf(_boost_regen_timer - delta, 0.0)
 
         if _boost_regen_timer <= 0.0:
             boost_amount = minf(
@@ -601,15 +751,11 @@ func _apply_aero_and_stability() -> void:
         var speed_squared := speed_ms * speed_ms
 
         apply_central_force(
-            -linear_velocity.normalized()
-            * drag_coefficient
-            * speed_squared
+            -linear_velocity.normalized() * drag_coefficient * speed_squared
         )
 
         apply_central_force(
-            -global_basis.y
-            * downforce_coefficient
-            * speed_squared
+            -global_basis.y * downforce_coefficient * speed_squared
         )
 
     var grounded := false
@@ -619,23 +765,13 @@ func _apply_aero_and_stability() -> void:
             grounded = true
             break
 
-    angular_damp = (
-        angular_damping_ground
-        if grounded
-        else angular_damping_air
-    )
+    angular_damp = angular_damping_ground if grounded else angular_damping_air
 
     if grounded and yaw_stability > 0.0:
-        var strength := (
-            yaw_stability
-            * mass_kg
-            * (1.0 - _hb_factor)
-        )
+        var strength := yaw_stability * mass_kg * (1.0 - _hb_factor)
 
         apply_torque(
-            -global_basis.y
-            * global_basis.y.dot(angular_velocity)
-            * strength
+            -global_basis.y * global_basis.y.dot(angular_velocity) * strength
         )
 
 
@@ -645,12 +781,10 @@ func _apply_aero_and_stability() -> void:
 
 func _update_lights() -> void:
     if brake_lights:
-        brake_lights.visible = (
-            _brake_cmd > 0.05
-            or _handbrake > 0.05
-        )
+        brake_lights.visible = _brake_cmd > 0.05 or _handbrake > 0.05
 
 
+## One-line summary of speed, gear, rpm and boost. Handy for a simple HUD label.
 func get_debug_text() -> String:
     var gear_text := "R" if gear == -1 else str(gear)
 
@@ -663,7 +797,7 @@ func get_debug_text() -> String:
 
 
 # ---------------------------------------------------------
-# DEBUG OVERLAY CREATION
+# DEBUG OVERLAY
 # ---------------------------------------------------------
 
 func _create_debug_overlay() -> void:
@@ -675,29 +809,20 @@ func _create_debug_overlay() -> void:
     _debug_canvas.layer = 100
     add_child(_debug_canvas)
 
-    # LEFT COLUMN
     _debug_label_left = Label.new()
     _debug_label_left.name = "VehicleDebugLeft"
-
-    _debug_label_left.anchor_left = 0.0
     _debug_label_left.anchor_right = 0.5
-    _debug_label_left.anchor_top = 0.0
     _debug_label_left.anchor_bottom = 1.0
-
     _debug_label_left.offset_left = 15.0
     _debug_label_left.offset_right = -10.0
     _debug_label_left.offset_top = 15.0
     _debug_label_left.offset_bottom = -15.0
 
-    # RIGHT COLUMN
     _debug_label_right = Label.new()
     _debug_label_right.name = "VehicleDebugRight"
-
     _debug_label_right.anchor_left = 0.5
     _debug_label_right.anchor_right = 1.0
-    _debug_label_right.anchor_top = 0.0
     _debug_label_right.anchor_bottom = 1.0
-
     _debug_label_right.offset_left = 10.0
     _debug_label_right.offset_right = -15.0
     _debug_label_right.offset_top = 15.0
@@ -710,23 +835,12 @@ func _create_debug_overlay() -> void:
         label.add_theme_constant_override("outline_size", 4)
         label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _debug_canvas.add_child(label)
 
-    _debug_canvas.add_child(_debug_label_left)
-    _debug_canvas.add_child(_debug_label_right)
-
-
-# ---------------------------------------------------------
-# DEBUG UPDATE
-# ---------------------------------------------------------
 
 func _update_debug_display(delta: float) -> void:
     if not debug_enabled:
-        if _debug_label_left:
-            _debug_label_left.visible = false
-
-        if _debug_label_right:
-            _debug_label_right.visible = false
-
+        _set_debug_labels_visible(false)
         return
 
     _debug_timer -= delta
@@ -741,26 +855,23 @@ func _update_debug_display(delta: float) -> void:
             _create_debug_overlay()
 
         if _debug_label_left and _debug_label_right:
-            _debug_label_left.visible = true
-            _debug_label_right.visible = true
-
+            _set_debug_labels_visible(true)
             _debug_label_left.text = _build_debug_left()
             _debug_label_right.text = _build_debug_right()
-
     else:
-        if _debug_label_left:
-            _debug_label_left.visible = false
-
-        if _debug_label_right:
-            _debug_label_right.visible = false
+        _set_debug_labels_visible(false)
 
     if debug_in_console:
         print(_build_debug_left() + "\n" + _build_debug_right())
 
 
-# ---------------------------------------------------------
-# LEFT COLUMN DEBUG
-# ---------------------------------------------------------
+func _set_debug_labels_visible(value: bool) -> void:
+    if _debug_label_left:
+        _debug_label_left.visible = value
+
+    if _debug_label_right:
+        _debug_label_right.visible = value
+
 
 func _build_debug_left() -> String:
     var gear_text := "R" if gear == -1 else str(gear)
@@ -814,10 +925,7 @@ func _build_debug_left() -> String:
 
     text += "\n========== BOOST ==========\n"
     text += "Boosting: %s\n" % str(is_boosting)
-    text += "Boost: %.1f / %.1f\n" % [
-        boost_amount,
-        boost_capacity
-    ]
+    text += "Boost: %.1f / %.1f\n" % [boost_amount, boost_capacity]
 
     text += "\n========== STABILITY ==========\n"
     text += "Yaw Stability: %.2f\n" % yaw_stability
@@ -825,17 +933,10 @@ func _build_debug_left() -> String:
     text += "Handbrake Grip: %.2f\n" % _hb_factor
     text += "Angular Damping: %.2f\n" % angular_damp
 
-    text += "\nGrounded Wheels: %d / %d\n" % [
-        grounded_wheels,
-        _wheels.size()
-    ]
+    text += "\nGrounded Wheels: %d / %d\n" % [grounded_wheels, _wheels.size()]
 
     return text
 
-
-# ---------------------------------------------------------
-# RIGHT COLUMN DEBUG
-# ---------------------------------------------------------
 
 func _build_debug_right() -> String:
     var text := ""
@@ -844,7 +945,6 @@ func _build_debug_right() -> String:
 
     for wheel in _wheels:
         text += "\n--- %s ---\n" % wheel.name
-
         text += "Position: %s\n" % wheel.global_position
         text += "Steering: %s\n" % str(wheel.use_as_steering)
         text += "Traction: %s\n" % str(wheel.use_as_traction)

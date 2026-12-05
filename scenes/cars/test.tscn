@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dq12782x8bmk8"]
+
+[ext_resource type="Script" uid="uid://di3k5p5clk8t2" path="res://scripts/car/testcarctrl.gd" id="1_0jolp"]
+[ext_resource type="PackedScene" uid="uid://ctflpviyrgshe" path="res://assets/models/cars/dev/wheel_dev.glb" id="2_bkaxc"]
+[ext_resource type="Script" uid="uid://dg737f7ybeiht" path="res://scripts/car/camera_manager.gd" id="4_bkaxc"]
+[ext_resource type="PackedScene" uid="uid://ur3tclawuhe3" path="res://assets/models/cars/dev/bk_dev.glb" id="4_ilci3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
+size = Vector3(0.7643069, 0.4627223, 1.0908715)
+
+[node name="testcar" type="Node3D" unique_id=1498264571]
+
+[node name="VehicleBody3D" type="VehicleBody3D" parent="." unique_id=830035542]
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -1.5, 0)
+script = ExtResource("1_0jolp")
+mass_kg = 950.0
+yaw_stability = 2.5
+drivetrain = 1
+peak_torque_nm = 550.0
+low_end_torque = 0.69
+high_end_torque = 0.8
+drivetrain_efficiency = 0.94
+power_multiplier = 1.85
+max_speed_kmh = 293.0
+reverse_max_speed_kmh = 77.0
+rpm_smoothing = 26.5
+engine_brake_force = 5.0
+final_drive = 2.0
+shift_time = 0.05
+auto_upshift_rpm = 6800.0
+auto_downshift_rpm = 3750.0
+max_steer_angle_high_speed = 16.0
+steer_speed = 0.5
+steer_return_speed = 0.9
+friction_slip = 29.0
+front_grip_multiplier = 1.58
+rear_grip_multiplier = 1.55
+handbrake_rear_grip = 0.36
+handbrake_grip_response = 11.0
+damping_compression = 2.0
+damping_relaxation = 1.9100000000000001
+drag_coefficient = 1.27
+live_tuning = true
+debug_in_console = true
+debug_font_size = 20
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D" unique_id=1701064950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0042441487, -0.017812967, -0.05146438)
+shape = SubResource("BoxShape3D_gdeyp")
+
+[node name="bk_dev" parent="VehicleBody3D/CollisionShape3D" unique_id=1441349431 instance=ExtResource("4_ilci3")]
+transform = Transform3D(1, 0, 0, 0, 1.6988115, 0, 0, 0, 1.5666039, 0.0042441487, -0.5818943, 0.98497075)
+
+[node name="fl_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=502816649]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.007240653, -0.31706434, 0.892673)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 1.0
+
+[node name="wheel_dev" parent="VehicleBody3D/fl_wheel_body" unique_id=1090102863 instance=ExtResource("2_bkaxc")]
+transform = Transform3D(2.52, 0, 0, 0, 2.52, 0, 0, 0, 2.52, 0.0018527508, 0.012388945, -0.0016509295)
+
+[node name="rl_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1291121341]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.007240653, -0.30439007, -0.9435538)
+wheel_roll_influence = 1.0
+
+[node name="wheel_dev3" parent="VehicleBody3D/rl_wheel_body" unique_id=1627657589 instance=ExtResource("2_bkaxc")]
+transform = Transform3D(2.52, 0, 0, 0, 2.52, 0, 0, 0, 2.52, 0.0018527508, -0.0129595995, 0.007651925)
+
+[node name="CameraManager" type="Node3D" parent="." unique_id=1200125557 node_paths=PackedStringArray("car")]
+script = ExtResource("4_bkaxc")
+car = NodePath("../VehicleBody3D")

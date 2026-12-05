@@ -39,7 +39,46 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:BillBoard_Signs": {
+"generate/physics": true
+},
+"PATH:Bridge_Supports_Terrain": {
+"generate/physics": true
+},
+"PATH:Pepsi_Ball02_Signs": {
+"generate/physics": true
+},
+"PATH:Pepsi_Logo_red_edge_9__Pepsi_Logo": {
+"generate/physics": true
+},
+"PATH:_Pepsi_Logo_0-0__Pepsi_Logo": {
+"generate/physics": true
+},
+"PATH:_Pepsi_Logo_0-1__Pepsi_Logo": {
+"generate/physics": true
+},
+"PATH:_Pepsi_Logo_1-0__Pepsi_Logo": {
+"generate/physics": true
+},
+"PATH:_Pepsi_Logo_1-1__Pepsi_Logo": {
+"generate/physics": true
+},
+"PATH:_track_3-2__Track_005": {
+"generate/physics": true
+},
+"PATH:_track_3-3__Track_004": {
+"generate/physics": true
+},
+"PATH:_track_4-3__Track_003": {
+"generate/physics": true
+},
+"PATH:_track_Jumps_0__Track": {
+"generate/physics": true
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
