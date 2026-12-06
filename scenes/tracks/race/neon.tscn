@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqxkqg654x8sj"]
 
-[ext_resource type="Shader" uid="uid://ceu7g3mo4ld84" path="res://scripts/env/nightsky.gdshader" id="1_1nry2"]
+[ext_resource type="Shader" uid="uid://ceu7g3mo4ld84" path="res://scripts/shader/nightsky.gdshader" id="1_1nry2"]
 [ext_resource type="PackedScene" uid="uid://drhpp20v4xssr" path="res://assets/models/tracks/neon/neon.glb" id="1_m0wh6"]
 [ext_resource type="PackedScene" uid="uid://dj4xdv16wqbe2" path="res://scenes/cars/alien.tscn" id="2_82g15"]
 

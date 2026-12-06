@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dixjxmtkmboem"]
+
+[ext_resource type="Script" uid="uid://b41cidp12savg" path="res://scripts/player/on_foot.gd" id="1_dovo2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gdeyp"]
+radius = 0.15283203
+height = 2.1622314
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gdeyp"]
+radius = 0.24121094
+height = 2.1397705
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c3ovu"]
+radius = 0.07421875
+height = 1.3412781
+
+[node name="Node3D" type="Node3D" unique_id=512190788]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1329324756]
+script = ExtResource("1_dovo2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1985248093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28936768, 0)
+shape = SubResource("CapsuleShape3D_gdeyp")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=134603247]
+transform = Transform3D(-1, -8.881784e-16, 8.742279e-08, 7.420336e-09, 0.9963913, 0.08487875, -8.71073e-08, 0.08487875, -0.9963913, 0, 0.42462242, 0.06837976)
+fov = 39.5
+
+[node name="pla_body" type="MeshInstance3D" parent="CharacterBody3D" unique_id=635113424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29901123, 0)
+mesh = SubResource("CapsuleMesh_gdeyp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="CharacterBody3D/pla_body" unique_id=1081340042]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15808105, 0.31832883, 0.656723)
+visible = false
+mesh = SubResource("CapsuleMesh_c3ovu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="CharacterBody3D/pla_body" unique_id=1764725299]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14191896, 0.31832883, 0.656723)
+visible = false
+mesh = SubResource("CapsuleMesh_c3ovu")

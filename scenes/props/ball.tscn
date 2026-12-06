@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cautfhyrjw6ha"]
+
+[ext_resource type="Shader" uid="uid://j5c1kja22hfe" path="res://scripts/shader/ball.gdshader" id="1_1xo2t"]
+[ext_resource type="Script" uid="uid://bxkaxqh86s2x4" path="res://scripts/props/ball.gd" id="1_6d8im"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gdeyp"]
+friction = 0.66
+bounce = 0.09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6d8im"]
+render_priority = 0
+shader = ExtResource("1_1xo2t")
+shader_parameter/albedo_color = Color(1, 0, 0.9282036, 1)
+shader_parameter/roughness = 0.05000000074506
+shader_parameter/metallic = 0.5570000264575
+shader_parameter/hit_squash = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_gdeyp"]
+material = SubResource("ShaderMaterial_6d8im")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gdeyp"]
+
+[node name="Ball" type="Node3D" unique_id=1572855438]
+
+[node name="Ball" type="RigidBody3D" parent="." unique_id=2023127694]
+physics_material_override = SubResource("PhysicsMaterial_gdeyp")
+script = ExtResource("1_6d8im")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=2047348795]
+mesh = SubResource("SphereMesh_gdeyp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=512125183]
+shape = SubResource("SphereShape3D_gdeyp")

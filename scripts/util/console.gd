@@ -18,6 +18,8 @@ signal command_executed(cmd: String, args: Array)
 
 const TOGGLE_KEY := KEY_QUOTELEFT
 const MAX_LOG_LINES := 500
+const DEBUG_VIEWS := ["sha_wireframe", "sha_unshaded", "sha_overdraw", "sha_normals"]
+const DAY_NIGHT_GROUP := "day_night"  # add your day/night light to this group
 
 var commands := {}          # name -> {callable: Callable, help: String}
 var watches := {}           # name -> {getter: Callable, enabled: bool}
@@ -290,8 +292,29 @@ func _parse_bool(s: String):
 	return null
 
 
-func _set_debug_draw(mode: int, on: bool) -> void:
+func _set_debug_draw(cmd_name: String, mode: int, on: bool) -> void:
+	# Only one debug view can be active, so switching one on resets the others' stored state.
+	if on:
+		for other in DEBUG_VIEWS:
+			if other != cmd_name:
+				toggle_states[other] = false
 	get_viewport().debug_draw = mode if on else Viewport.DEBUG_DRAW_DISABLED
+
+
+func _get_day_night() -> Node:
+	return get_tree().get_first_node_in_group(DAY_NIGHT_GROUP)
+
+
+## Accepts "6", "6.5" or "6:30" and returns hours (0-24), or -1.0 if invalid.
+func _parse_hours(s: String) -> float:
+	if s.contains(":"):
+		var p := s.split(":")
+		if p.size() != 2 or not p[0].is_valid_int() or not p[1].is_valid_int():
+			return -1.0
+		return float(p[0]) + float(p[1]) / 60.0
+	if s.is_valid_float():
+		return float(s)
+	return -1.0
 
 
 func _set_bus_percent(bus_name: String, percent: float) -> String:
@@ -359,13 +382,61 @@ func _register_builtins() -> void:
 		return "Scene reloaded"
 	, "Reload the current scene")
 
-	register_toggle("sha_wireframe", func(on): _set_debug_draw(Viewport.DEBUG_DRAW_WIREFRAME, on),
+	# --- Day / night (needs a node in the "day_night" group with time_of_day,
+	#     day_length_seconds and paused properties; see day_night.gd) ---
+	register("env_time", func(args: Array):
+		var dn = _get_day_night()
+		if dn == null:
+			return "No day/night node found (add it to the '%s' group)." % DAY_NIGHT_GROUP
+		if args.is_empty():
+			var h: float = dn.time_of_day
+			return "Time: %02d:%02d  (usage: env_time <0-24 | HH:MM>)" % [int(h) % 24, int(fmod(h, 1.0) * 60.0)]
+		var hours := _parse_hours(args[0])
+		if hours < 0.0 or hours > 24.0:
+			return "Usage: env_time <0-24 | HH:MM>  (6 = sunrise, 12 = noon, 18 = sunset)"
+		dn.time_of_day = fposmod(hours, 24.0)
+		return "Time set to %02d:%02d" % [int(hours) % 24, int(fmod(hours, 1.0) * 60.0)]
+	, "env_time [0-24 | HH:MM] - show or set the time of day (6 = sunrise, 18 = sunset)")
+
+	register_number("env_daylength", func(v):
+		var dn = _get_day_night()
+		if dn == null:
+			print_warning("No day/night node found.")
+			return
+		dn.day_length_seconds = v
+	, 1.0, 3600.0, "env_daylength <1-3600> - seconds for a full day/night cycle")
+
+	register_number("env_dayspeed", func(v):
+		var dn = _get_day_night()
+		if dn == null:
+			print_warning("No day/night node found.")
+			return
+		dn.time_scale = v
+	, -50.0, 100.0, "env_dayspeed <-50-100> - day cycle speed (1 = normal, negative = backwards). env_timescale slows the whole game")
+
+	register_number("env_nightspeed", func(v):
+		var dn = _get_day_night()
+		if dn == null:
+			print_warning("No day/night node found.")
+			return
+		dn.night_time_scale = v
+	, 0.1, 20.0, "env_nightspeed <0.1-20> - extra speed multiplier while it is night")
+
+	register_toggle("env_daypause", func(on):
+		var dn = _get_day_night()
+		if dn == null:
+			print_warning("No day/night node found.")
+			return
+		dn.paused = on
+	, "env_daypause <0|1> - freeze the time of day")
+
+	register_toggle("sha_wireframe", func(on): _set_debug_draw("sha_wireframe", Viewport.DEBUG_DRAW_WIREFRAME, on),
 		"sha_wireframe <0|1>")
-	register_toggle("sha_unshaded", func(on): _set_debug_draw(Viewport.DEBUG_DRAW_UNSHADED, on),
+	register_toggle("sha_unshaded", func(on): _set_debug_draw("sha_unshaded", Viewport.DEBUG_DRAW_UNSHADED, on),
 		"sha_unshaded <0|1> - flat colors, no lighting")
-	register_toggle("sha_overdraw", func(on): _set_debug_draw(Viewport.DEBUG_DRAW_OVERDRAW, on),
+	register_toggle("sha_overdraw", func(on): _set_debug_draw("sha_overdraw", Viewport.DEBUG_DRAW_OVERDRAW, on),
 		"sha_overdraw <0|1>")
-	register_toggle("sha_normals", func(on): _set_debug_draw(Viewport.DEBUG_DRAW_NORMAL_BUFFER, on),
+	register_toggle("sha_normals", func(on): _set_debug_draw("sha_normals", Viewport.DEBUG_DRAW_NORMAL_BUFFER, on),
 		"sha_normals <0|1>")
 
 	register_number("aud_volume", func(v): print_line(_set_bus_percent("Master", v)), 0, 100,
@@ -375,4 +446,3 @@ func _register_builtins() -> void:
 	register_number("aud_sfx", func(v): print_line(_set_bus_percent("SFX", v)), 0, 100,
 		"aud_sfx <0-100> - needs a bus named 'SFX'")
 	register_toggle("aud_mute", func(on): AudioServer.set_bus_mute(0, on), "aud_mute <0|1>")
-

@@ -87,6 +87,11 @@ Use the full prefix. For example the position readout is `pla_draw_pos`, not `dr
 | `env_vsync` | `<0\|1>` | Toggle vertical sync |
 | `env_maxfps` | `<0-1000>` | Frame cap. `0` is uncapped |
 | `env_reload` | none | Reload the current scene (also unpauses the game) |
+| `env_time` | `[0-24 \| HH:MM]` | Show the time of day, or set it. `6` is sunrise, `12` is noon, `18` is sunset. `6:30` also works |
+| `env_daylength` | `<1-3600>` | Seconds for one full day/night cycle |
+| `env_daypause` | `<0\|1>` | Freeze or resume the time of day |
+
+The three day/night commands control the node in the `day_night` group (the `DirectionalLight3D` running `day_night.gd`). See section 8.1. If no node is in that group, they print a message and do nothing.
 
 **Note on `env_draw_hitbox`:** Godot only draws collision shapes for nodes created *after* the setting changes. After toggling it, run `env_reload` so the current scene picks it up.
 
@@ -101,7 +106,9 @@ These switch the viewport's built-in debug draw mode. Only one mode is active at
 | `sha_overdraw` | `<0\|1>` | Overdraw visualization |
 | `sha_normals` | `<0\|1>` | Normal buffer view |
 
-**Known limitation:** wireframe may not render in some renderer configurations. The other views are more reliable. Also note that the console's toggle state is tracked per command, so after turning one mode on and then another, the first command's stored state will still read as on. Run `sha_wireframe 0` (etc.) explicitly if you want to be sure.
+**Known limitation:** wireframe may not render in some renderer configurations. The other views are more reliable.
+
+Turning one view on resets the stored state of the other three, so running a toggle with no argument always flips the right way.
 
 ### 5.4 Audio (`aud_`)
 
@@ -289,6 +296,46 @@ The car controller registers all `pla_` commands in `_register_console_commands(
 - **Applying changes:** commands that change values used by the suspension, mass or drivetrain call `apply_settings()` afterward. If you add a new command that changes such a value, do the same.
 - **Debug overlay overlap:** the car's debug overlay fills the screen in two columns, and the console's readouts appear in the top-left. They overlap if both are on. Change `overlay.position` in `console.gd` if needed.
 
+### 8.1 Day/night integration
+
+The `env_time`, `env_daylength` and `env_daypause` commands find the day/night node through a group, so the console has no hard dependency on the script.
+
+1. In `day_night.gd`, add this to `_ready()`:
+
+```gdscript
+add_to_group("day_night")
+```
+
+   Or tick the `day_night` group in the node's **Node > Groups** tab.
+2. The node needs the exported variables `time_of_day` (0-1), `day_length_seconds` and `paused`. The console writes to them directly.
+3. `time_of_day` is 0 at midnight, 0.25 at sunrise, 0.5 at noon and 0.75 at sunset, so `env_time 6` is sunrise.
+
+### 8.2 On-foot controller integration
+
+If the player is a `CharacterBody3D` such as `on_foot.gd`, it needs the same input block as the car, or typing in the console moves the player and a click outside the panel re-captures the mouse.
+
+Because the console frees itself in release builds, check the build type first:
+
+```gdscript
+func _console_open() -> bool:
+    return OS.is_debug_build() and Console.is_open
+```
+
+Then use it at the top of the relevant functions:
+
+```gdscript
+func _physics_process(delta):
+    var input_dir := Vector2.ZERO if _console_open() else Input.get_vector("left", "right", "up", "down").normalized()
+    ...
+
+func _unhandled_input(event):
+    if _console_open():
+        return
+    ...
+```
+
+Also guard the `jump` and `sprint` checks the same way, or they will fire while you type a space or Shift.
+
 ## 9. Release Builds
 
 In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is false. That means:
@@ -308,6 +355,8 @@ In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is fa
 | `env_draw_hitbox` shows nothing | Run `env_reload` afterward. Shapes created before the toggle are not drawn. |
 | `sha_wireframe` shows nothing | Renderer-dependent. Try `sha_unshaded` or `sha_normals`. |
 | `aud_music` / `aud_sfx` say the bus doesn't exist | Create audio buses named exactly `Music` and `SFX`. |
+| `No day/night node found` | The light isn't in the `day_night` group. See section 8.1. |
+| Typing moves the player, or clicking re-captures the mouse | The on-foot controller doesn't check `Console.is_open`. See section 8.2. |
 | Mixed indentation error in the car script | Don't mix tabs and spaces. The car script uses 4 spaces; `console.gd` uses tabs. |
 | `pla_set` says no property | Property names are case-sensitive and must be exported variables of the car script. Run `pla_list`. |
 | Console used after being freed | You called `Console` in a release build. Guard with `OS.is_debug_build()`. |
@@ -318,7 +367,6 @@ In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is fa
 - No persistent history between sessions.
 - Values changed via the console are not saved.
 - Only the first word of a command is autocompleted.
-- Toggle state is tracked per command, so exclusive modes (the `sha_` views) don't update each other's stored state.
 - The `ai_` commands are not implemented yet.
 
 ## 12. Checklist for Adding a New Command
@@ -330,4 +378,5 @@ In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is fa
 5. Return a short confirmation string.
 6. If it changes car physics values, call `apply_settings()`.
 7. If several instances of the node can exist, make sure only one registers.
-8. Add it to the command reference in this document.
+8. If it controls an object found by group (like the day/night node), handle the "not found" case and print a message.
+9. Add it to the command reference in this document.
