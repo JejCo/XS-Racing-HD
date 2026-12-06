@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dk643817kg2mw"]
-
-[ext_resource type="PackedScene" uid="uid://b6te4qyxg5e5q" path="res://assets/models/tracks/planet/planet.glb" id="1_6mq1p"]
-
-[node name="Node3D" type="Node3D" unique_id=370422122]
-
-[node name="planet" parent="." unique_id=2078936312 instance=ExtResource("1_6mq1p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00895071, 0, 0.0028316975)

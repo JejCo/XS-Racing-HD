@@ -1,0 +1,243 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cda8ei02gk03m"
+path="res://.godot/imported/scenery.glb-3e4d202df7afd78d74d2b2822f963d7e.scn"
+
+[deps]
+
+source_file="res://assets/models/tracks/711/scenery/scenery.glb"
+dest_files=["res://.godot/imported/scenery.glb-3e4d202df7afd78d74d2b2822f963d7e.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:_crowd01_7_0-0__crowded": {
+"generate/physics": true
+},
+"PATH:_crowd01_7_0-1__crowded": {
+"generate/physics": true
+},
+"PATH:_crowd01_7_0-2__crowded": {
+"generate/physics": true
+},
+"PATH:_crowd02_8_0-0__crowded": {
+"generate/physics": true
+},
+"PATH:_crowd02_8_0-1__crowded": {
+"generate/physics": true
+},
+"PATH:_cstands01_7_0-0__crowded": {
+"generate/physics": true
+},
+"PATH:_curvedstand_7_0-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_curvedstand_7_0-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_0-0__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_0-1__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_0-2__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_1-0__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_1-1__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_1-2__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_2-0__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_2-1__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhosetunnel01_2-2__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhouse01_0-0__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhouse01_0-1__funhousetunnel": {
+"generate/physics": true
+},
+"PATH:_funhouse_0-0__funhouse": {
+"generate/physics": true
+},
+"PATH:_funhouse_1-0__funhouse": {
+"generate/physics": true
+},
+"PATH:_stands01_0-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands01_0-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_0-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_0-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_0-2__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_1-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_1-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_stands_7_1-2__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_standswall01_0_0-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_standswall01_0_0-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_standswall02_0-0__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_standswall02_0-1__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_standswall02_0-2__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:_wall01_0-0__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_0-1__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_0-2__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_0-3__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_0-4__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_0-5__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-0__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-1__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-2__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-3__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-4__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall01_1-5__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall10_0-0__inergardrail": {
+"generate/physics": true
+},
+"PATH:_wall10_0-1__inergardrail": {
+"generate/physics": true
+},
+"PATH:_woodcoaster01_1-0__cost": {
+"generate/physics": true
+},
+"PATH:_woodcoaster01_1-1__cost": {
+"generate/physics": true
+},
+"PATH:_woodcoaster02_0_0-0__cost": {
+"generate/physics": true
+},
+"PATH:dropwall01_cost": {
+"generate/physics": true
+},
+"PATH:dropwall__cost": {
+"generate/physics": true
+},
+"PATH:fence01_standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:fhexit01_funhouse": {
+"generate/physics": true
+},
+"PATH:fheyes01_funhouse": {
+"generate/physics": true
+},
+"PATH:newtent01_7__Tent_Circ": {
+"generate/physics": true
+},
+"PATH:newtent02_7__Tent_Circ": {
+"generate/physics": true
+},
+"PATH:newtent08_Tent_Circ": {
+"generate/physics": true
+},
+"PATH:newtent10_Tent_Circ": {
+"generate/physics": true
+},
+"PATH:overpass_7__standsMultiSurface": {
+"generate/physics": true
+},
+"PATH:start01_0__start_finish": {
+"generate/physics": true
+},
+"PATH:start_0__start_finish": {
+"generate/physics": true
+},
+"PATH:tentflap_01_Tent_Circ": {
+"generate/physics": true
+},
+"PATH:tentflap_02_Tent_Circ": {
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

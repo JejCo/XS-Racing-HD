@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://b6s6q0ttsbwfg"]
-
-[ext_resource type="Texture2D" uid="uid://dlu26ymmhhsgb" path="res://assets/models/tracks/neon/neon_T11TK01.png" id="1_5cuh2"]
-
-[resource]
-resource_name = "Building__Tek_02"
-cull_mode = 2
-albedo_texture = ExtResource("1_5cuh2")
-metadata/_gltf_primary_texture_coord = 0

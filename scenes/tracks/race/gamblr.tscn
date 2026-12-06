@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://bajbqxkohv50x"]
-
-[ext_resource type="PackedScene" uid="uid://ijbtrn2x7x5g" path="res://assets/models/tracks/gamblr/gamblr.glb" id="1_ts8kl"]
-
-[node name="Node3D" type="Node3D" unique_id=1101126308]
-
-[node name="gamblr" parent="." unique_id=1180973156 instance=ExtResource("1_ts8kl")]

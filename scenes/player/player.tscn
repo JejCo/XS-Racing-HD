@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dixjxmtkmboem"]
 
 [ext_resource type="Script" uid="uid://b41cidp12savg" path="res://scripts/player/on_foot.gd" id="1_dovo2"]
+[ext_resource type="PackedScene" uid="uid://2fd1e7kd6b7j" path="res://scenes/ui/hud.tscn" id="2_dovo2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gdeyp"]
 radius = 0.15283203
@@ -16,8 +17,11 @@ height = 1.3412781
 
 [node name="Node3D" type="Node3D" unique_id=512190788]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1329324756]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1329324756 groups=["player"]]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_dovo2")
+walk_speed = 10.0
+sprint_speed = 25.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1985248093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28936768, 0)
@@ -40,3 +44,5 @@ mesh = SubResource("CapsuleMesh_c3ovu")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14191896, 0.31832883, 0.656723)
 visible = false
 mesh = SubResource("CapsuleMesh_c3ovu")
+
+[node name="HUD" parent="CharacterBody3D" unique_id=81303091 instance=ExtResource("2_dovo2")]

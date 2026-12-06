@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://chi4tos2d3ghr"]
+
+[ext_resource type="PackedScene" uid="uid://cjdomtx43w4ea" path="res://assets/models/tracks/711/road/road.glb" id="1_df8ny"]
+[ext_resource type="PackedScene" uid="uid://dixjxmtkmboem" path="res://scenes/player/player.tscn" id="2_5ksrc"]
+[ext_resource type="PackedScene" uid="uid://cda8ei02gk03m" path="res://assets/models/tracks/711/scenery/scenery.glb" id="3_aa6nw"]
+[ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="4_payb6"]
+[ext_resource type="Script" uid="uid://df45e22i6cjp3" path="res://scripts/env/day_night.gd" id="5_x4p7x"]
+[ext_resource type="Script" uid="uid://bxonwix7bkv8g" path="res://scripts/env/lap_manager.gd" id="6_x4p7x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igs58"]
+shader = ExtResource("4_payb6")
+shader_parameter/time_of_day = 20.84800099028
+shader_parameter/path_tilt_degrees = -15.631997892519998
+shader_parameter/compass_offset_degrees = 14.546009240935007
+shader_parameter/night_zenith = Color(0.01, 0.02, 0.06, 1)
+shader_parameter/night_horizon = Color(0.04, 0.07, 0.16, 1)
+shader_parameter/dawn_zenith = Color(0.18, 0.28, 0.55, 1)
+shader_parameter/dawn_horizon = Color(0.98, 0.58, 0.32, 1)
+shader_parameter/day_zenith = Color(0.14, 0.45, 0.88, 1)
+shader_parameter/day_horizon = Color(0.65, 0.85, 0.98, 1)
+shader_parameter/dusk_zenith = Color(0.16, 0.18, 0.44, 1)
+shader_parameter/dusk_horizon = Color(0.92, 0.36, 0.38, 1)
+shader_parameter/sun_color = Color(1, 0.92, 0.72, 1)
+shader_parameter/sun_size = 0.0230000010925
+shader_parameter/sun_glow = 1.5
+shader_parameter/moon_color = Color(0.75, 0.85, 1, 1)
+shader_parameter/moon_size = 0.018000000855
+shader_parameter/star_density = 600.0
+shader_parameter/star_twinkle = 10.0
+shader_parameter/horizon_curve = 3.0
+shader_parameter/cloud_coverage = 0.0
+shader_parameter/cloud_softness = 0.15
+shader_parameter/cloud_scale = 0.25
+shader_parameter/cloud_wind = Vector2(0.008, 0.003)
+shader_parameter/storm = 0.0
+
+[sub_resource type="Sky" id="Sky_c3ovu"]
+sky_material = SubResource("ShaderMaterial_igs58")
+
+[sub_resource type="Environment" id="Environment_gdeyp"]
+background_mode = 2
+sky = SubResource("Sky_c3ovu")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
+size = Vector3(23.699951, 7.078247, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3ovu"]
+size = Vector3(21.268616, 11.242676, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m6lcf"]
+size = Vector3(2.2114375, 76.801025, 68.78168)
+
+[node name="Node3D" type="Node3D" unique_id=192928931]
+
+[node name="Track" type="Node" parent="." unique_id=1705345689]
+
+[node name="road" parent="Track" unique_id=316539068 instance=ExtResource("1_df8ny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012438774, -1.1920929e-07, -0.024902344)
+
+[node name="scenery" parent="Track" unique_id=1393536280 instance=ExtResource("3_aa6nw")]
+
+[node name="player" parent="." unique_id=512190788 instance=ExtResource("2_5ksrc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.96811, 2.7235308, 9.066264)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=719550658]
+environment = SubResource("Environment_gdeyp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1573142746]
+script = ExtResource("5_x4p7x")
+time_scale = 2.200000000000003
+
+[node name="env_light" type="Node" parent="WorldEnvironment" unique_id=1080121999]
+
+[node name="standlight1" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=1326234053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 76.38773)
+light_energy = 8.805
+omni_range = 46.88685
+
+[node name="standlight2" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=558609136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 43.667164)
+light_energy = 8.805
+omni_range = 27.72798
+
+[node name="standlight3" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=374424233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 15.949165)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="standlight4" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=974042012]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.473131, 12.897813, 33.00727)
+light_energy = 8.805
+omni_range = 46.88685
+
+[node name="standlight5" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=88317288]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.47313, 12.897813, 65.727844)
+light_energy = 8.805
+omni_range = 27.72798
+
+[node name="standlight6" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=2131325765]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.473127, 12.897813, 93.44584)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="Triggers" type="Node" parent="." unique_id=1001749093]
+script = ExtResource("6_x4p7x")
+
+[node name="StartFinish" type="Area3D" parent="Triggers" unique_id=1186122003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.81971, 0.8715236, 46.024628)
+
+[node name="t_s_f" type="CollisionShape3D" parent="Triggers/StartFinish" unique_id=1626630421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.438694, 4.9176636, 0.042583466)
+shape = SubResource("BoxShape3D_gdeyp")
+
+[node name="Checkpoint1" type="Area3D" parent="Triggers" unique_id=1460636452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.833374, 0, 105.47929)
+
+[node name="t_c_1" type="CollisionShape3D" parent="Triggers/Checkpoint1" unique_id=66279976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.330162, 6.350366, -0.121162415)
+shape = SubResource("BoxShape3D_c3ovu")
+
+[node name="Checkpoint2" type="Area3D" parent="Triggers" unique_id=655787086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.260437, 0, -158.2189)
+
+[node name="t_c_2" type="CollisionShape3D" parent="Triggers/Checkpoint2" unique_id=1199713941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32453156, -17.952515, -3.8054504)
+shape = SubResource("BoxShape3D_m6lcf")

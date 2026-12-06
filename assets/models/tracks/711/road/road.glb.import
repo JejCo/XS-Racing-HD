@@ -1,0 +1,132 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cjdomtx43w4ea"
+path="res://.godot/imported/road.glb-cd21a67eba5ebb2105dd8ef10f7ce4d1.scn"
+
+[deps]
+
+source_file="res://assets/models/tracks/711/road/road.glb"
+dest_files=["res://.godot/imported/road.glb-cd21a67eba5ebb2105dd8ef10f7ce4d1.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:_tracksurf01_0-0__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_0-1__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_0-2__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_0-3__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_0-4__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_0-5__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-0__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-1__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-2__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-3__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-4__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf01_1-5__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_0-0__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_0-1__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_0-2__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_1-0__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_1-1__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_1-2__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_2-0__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_2-1__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:_tracksurf02_2-2__Racetrack": {
+"generate/navmesh": 1,
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

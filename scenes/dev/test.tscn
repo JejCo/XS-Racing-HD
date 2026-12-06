@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dg737f7ybeiht" path="res://scripts/car/camera_manager.gd" id="4_bkaxc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
-size = Vector3(0.7643069, 0.4627223, 1.0908715)
+size = Vector3(0.7643069, 0.5038221, 1.0908715)
 
 [node name="testcar" type="Node3D" unique_id=1498264571]
 
@@ -50,13 +50,13 @@ debug_on_screen = false
 debug_font_size = 20
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D" unique_id=1701064950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0042441487, -0.017812967, -0.05146438)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0042441487, -0.03836286, -0.05146438)
 shape = SubResource("BoxShape3D_gdeyp")
 
 [node name="body_dev" parent="VehicleBody3D/CollisionShape3D" unique_id=2075657784 instance=ExtResource("2_ilci3")]
 
 [node name="fl_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=502816649]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5072407, -0.31706434, 0.892673)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.50724065, -0.13849962, 0.8368716)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
@@ -66,7 +66,7 @@ damping_compression = 0.63
 transform = Transform3D(2.52, 0, 0, 0, 2.52, 0, 0, 0, 2.52, 0.0018527508, 0.012388945, -0.0016509295)
 
 [node name="fr_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=95828604]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.4927593, -0.31706434, 0.892673)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.5273932, -0.13849962, 0.8368716)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
@@ -76,7 +76,7 @@ damping_compression = 0.63
 transform = Transform3D(2.52, 0, 0, 0, 2.52, 0, 0, 0, 2.52, 0.0018527508, 0.012388945, -0.0016509295)
 
 [node name="rl_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=436858145]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5072407, -0.31706434, -0.99581516)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.50724065, -0.13849962, -0.99581516)
 use_as_traction = true
 wheel_roll_influence = 1.0
 damping_compression = 0.63
@@ -85,7 +85,7 @@ damping_compression = 0.63
 transform = Transform3D(2.52, 0, 0, 0, 2.52, 0, 0, 0, 2.52, 0.0018527508, 0.012388945, -0.0016509295)
 
 [node name="rr_wheel_body" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1062667493]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.4927593, -0.31706434, -0.99581516)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.5273932, -0.13849962, -0.99581516)
 use_as_traction = true
 wheel_roll_influence = 1.0
 damping_compression = 0.63

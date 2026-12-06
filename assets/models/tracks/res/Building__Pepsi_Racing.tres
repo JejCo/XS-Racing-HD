@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://esqof76qixpt"]
-
-[ext_resource type="Texture2D" uid="uid://3xc5d2y1bk1x" path="res://assets/models/tracks/neon/neon_T11_P&DP.png" id="1_413bs"]
-
-[resource]
-resource_name = "Building__Pepsi_Racing"
-cull_mode = 2
-albedo_texture = ExtResource("1_413bs")
-metadata/_gltf_primary_texture_coord = 0

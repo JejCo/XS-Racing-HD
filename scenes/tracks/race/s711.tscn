@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cvr474klvr3rc"]
-
-[ext_resource type="PackedScene" uid="uid://88ntxjlbdst3" path="res://assets/models/tracks/S711/track.glb" id="1_ghedr"]
-
-[node name="Node3D" type="Node3D" unique_id=1313422421]
-
-[node name="track" parent="." unique_id=1435761529 instance=ExtResource("1_ghedr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0106368065, -1.1920929e-07, -0.033144712)

@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://bktlnj7ghis0k"]
-
-[ext_resource type="PackedScene" uid="uid://brqx4vo6g7csf" path="res://assets/models/tracks/S711/dropzn.glb" id="1_sj7ds"]
-
-[node name="Node3D" type="Node3D" unique_id=930265368]
-
-[node name="dropzn" parent="." unique_id=753253716 instance=ExtResource("1_sj7ds")]
