@@ -41,6 +41,8 @@ extends DirectionalLight3D
 
 ## Set by weather.gd (1 = clear, lower = darker).
 var weather_light_mult := 1.0
+## Set by weather.gd during lightning flashes.
+var weather_ambient_boost := 0.0
 
 var _sky_mat: ShaderMaterial
 var _env: Environment
@@ -85,8 +87,17 @@ func get_sun_dir(t: float) -> Vector3:
 	return d.normalized()
 
 
+func get_sun_height() -> float:
+	return get_sun_dir(time_of_day).y
+
+
+func is_daytime() -> bool:
+	return get_sun_height() > 0.0
+
+
 func set_time(hours: float) -> void:
 	time_of_day = fposmod(hours, 24.0)
+	_apply()
 
 
 ## "HH:MM", handy for a HUD clock.
@@ -114,7 +125,7 @@ func _apply() -> void:
 	light_color = day_color.lerp(twilight_color, twilight)
 
 	if _env:
-		_env.ambient_light_energy = lerpf(ambient_night, ambient_day, day) * lerpf(1.0, weather_light_mult, 0.5)
+		_env.ambient_light_energy = lerpf(ambient_night, ambient_day, day) * lerpf(1.0, weather_light_mult, 0.5) + weather_ambient_boost
 
 	if _sky_mat:
 		_set_sky_param(&"time_of_day", time_of_day)

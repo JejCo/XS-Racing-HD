@@ -20,6 +20,7 @@ const TOGGLE_KEY := KEY_QUOTELEFT
 const MAX_LOG_LINES := 500
 const DEBUG_VIEWS := ["sha_wireframe", "sha_unshaded", "sha_overdraw", "sha_normals"]
 const DAY_NIGHT_GROUP := "day_night"  # add your day/night light to this group
+const WEATHER_GROUP := "weather"      # weather.gd adds itself to this group
 
 var commands := {}          # name -> {callable: Callable, help: String}
 var watches := {}           # name -> {getter: Callable, enabled: bool}
@@ -44,13 +45,12 @@ func _ready() -> void:
 		return
 
 	layer = 100
-	process_mode = Node.PROCESS_MODE_ALWAYS  
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
 	panel.hide()
 	set_process(false)
 	_register_builtins()
 	print_line("[color=gray]Developer console ready. Type 'help'.[/color]")
-
 
 
 func _build_ui() -> void:
@@ -139,8 +139,10 @@ func close() -> void:
 	if pause_on_open:
 		get_tree().paused = false
 
+
 func register(cmd_name: String, callable: Callable, help := "") -> void:
 	commands[cmd_name] = {"callable": callable, "help": help}
+
 
 func register_toggle(cmd_name: String, setter: Callable, help := "") -> void:
 	toggle_states[cmd_name] = false
@@ -168,6 +170,7 @@ func register_number(cmd_name: String, setter: Callable, min_v: float, max_v: fl
 		setter.call(v)
 		return "%s = %s" % [cmd_name, v]
 	, help if help != "" else "%s <%s-%s>" % [cmd_name, min_v, max_v])
+
 
 func register_watch(cmd_name: String, getter: Callable, help := "") -> void:
 	watches[cmd_name] = {"getter": getter, "enabled": false}
@@ -282,7 +285,6 @@ func _process(_delta: float) -> void:
 	overlay.text = "\n".join(lines)
 
 
-
 func _parse_bool(s: String):
 	match s.to_lower():
 		"1", "true", "on", "yes":
@@ -305,6 +307,44 @@ func _get_day_night() -> Node:
 	return get_tree().get_first_node_in_group(DAY_NIGHT_GROUP)
 
 
+func _get_weather() -> Node:
+	return get_tree().get_first_node_in_group(WEATHER_GROUP)
+
+
+func _get_sky_material() -> ShaderMaterial:
+	var dn := _get_day_night()
+	if dn and "world_environment" in dn and dn.world_environment and dn.world_environment.environment:
+		var env: Environment = dn.world_environment.environment
+		if env.sky and env.sky.sky_material is ShaderMaterial:
+			return env.sky.sky_material as ShaderMaterial
+	var w := _get_weather()
+	if w and "world_environment" in w and w.world_environment and w.world_environment.environment:
+		var env: Environment = w.world_environment.environment
+		if env.sky and env.sky.sky_material is ShaderMaterial:
+			return env.sky.sky_material as ShaderMaterial
+	return null
+
+
+func _parse_weather_type(name_str: String) -> int:
+	match name_str.to_lower().replace(" ", "_").replace("-", "_"):
+		"clear":
+			return 0
+		"partly_cloudy", "partlycloudy", "cloudy":
+			return 1
+		"fog", "foggy", "mist":
+			return 2
+		"overcast":
+			return 3
+		"rain", "rainy":
+			return 4
+		"snow", "snowy":
+			return 5
+		"storm", "thunder", "thunderstorm":
+			return 6
+		_:
+			return -1
+
+
 ## Accepts "6", "6.5" or "6:30" and returns hours (0-24), or -1.0 if invalid.
 func _parse_hours(s: String) -> float:
 	if s.contains(":"):
@@ -323,8 +363,6 @@ func _set_bus_percent(bus_name: String, percent: float) -> String:
 		return "Audio bus '%s' does not exist." % bus_name
 	AudioServer.set_bus_volume_db(idx, linear_to_db(percent / 100.0))
 	return "%s volume = %d%%" % [bus_name, int(percent)]
-
-
 
 
 func _register_builtins() -> void:
@@ -360,6 +398,25 @@ func _register_builtins() -> void:
 		return "FPS: %d" % Engine.get_frames_per_second(),
 		"env_draw_fps <0|1> - show frames per second")
 
+	register_watch("env_draw_weather", func():
+		var parts: Array[String] = ["FPS: %d" % Engine.get_frames_per_second()]
+		var dn := _get_day_night()
+		if dn and "time_of_day" in dn:
+			var h: float = dn.time_of_day
+			parts.append("Time: %02d:%02d" % [int(h) % 24, int(fmod(h, 1.0) * 60.0)])
+		var w := _get_weather()
+		if w:
+			var w_name: String = w.get_weather_name() if w.has_method("get_weather_name") else str(w.current_weather)
+			parts.append("Weather: %s" % w_name)
+			if "fog_density" in w:
+				parts.append("Fog: %.4f" % float(w.fog_density))
+			if "rain_intensity" in w and float(w.rain_intensity) > 0.01:
+				parts.append("Rain: %.0f%%" % [float(w.rain_intensity) * 100.0])
+			if "snow_intensity" in w and float(w.snow_intensity) > 0.01:
+				parts.append("Snow: %.0f%%" % [float(w.snow_intensity) * 100.0])
+		return " | ".join(parts)
+	, "env_draw_weather <0|1> - show time, weather, fog, rain, snow, and FPS")
+
 	register_toggle("env_draw_hitbox", func(on):
 		get_tree().debug_collisions_hint = on
 		print_warning("Collision shapes only update for nodes created afterwards. Run 'env_reload' to apply to the current scene.")
@@ -382,8 +439,7 @@ func _register_builtins() -> void:
 		return "Scene reloaded"
 	, "Reload the current scene")
 
-	# --- Day / night (needs a node in the "day_night" group with time_of_day,
-	#     day_length_seconds and paused properties; see day_night.gd) ---
+	# --- Day / night ---
 	register("env_time", func(args: Array):
 		var dn = _get_day_night()
 		if dn == null:
@@ -429,6 +485,101 @@ func _register_builtins() -> void:
 			return
 		dn.paused = on
 	, "env_daypause <0|1> - freeze the time of day")
+
+	# --- Weather, fog, snow & lightning ---
+	register("env_weather", func(args: Array):
+		var w := _get_weather()
+		if w == null:
+			return "No weather node found (add it to the '%s' group)." % WEATHER_GROUP
+		if args.is_empty():
+			var w_name: String = w.get_weather_name() if w.has_method("get_weather_name") else str(w.current_weather)
+			return "Weather: %s  (presets: clear, partly_cloudy, fog, overcast, rain, snow, storm)" % w_name
+		var preset := _parse_weather_type(args[0])
+		if preset == -1:
+			return "Unknown weather '%s'. Use: clear, partly_cloudy, fog, overcast, rain, snow, storm" % args[0]
+		var instant := false
+		if args.size() >= 2:
+			var parsed = _parse_bool(args[1])
+			if parsed != null:
+				instant = parsed
+		w.set_weather(preset, instant)
+		return "Weather set to %s%s" % [args[0].to_lower(), " (instant)" if instant else ""]
+	, "env_weather [preset] [instant 0|1] - show or set weather preset")
+
+	register_toggle("env_weather_cycle", func(on):
+		var w := _get_weather()
+		if w == null:
+			print_warning("No weather node found.")
+			return
+		w.auto_cycle = on
+	, "env_weather_cycle <0|1> - automatically cycle weather presets")
+
+	register_number("env_snow", func(v):
+		var w := _get_weather()
+		if w == null:
+			print_warning("No weather node found.")
+			return
+		w.snow_intensity = v
+		if w.has_method("_update_snow_particles"):
+			w._update_snow_particles()
+	, 0.0, 1.0, "env_snow <0-1> - set live snowfall intensity")
+
+	register_number("env_fog", func(v):
+		var w := _get_weather()
+		if w == null:
+			print_warning("No weather node found.")
+			return
+		w.fog_density = v
+		if w.has_method("_apply_to_world"):
+			w._apply_to_world()
+	, 0.0, 0.1, "env_fog <0-0.1> - set live fog density")
+
+	register("env_lightning", func(args: Array):
+		var w := _get_weather()
+		if w == null or not w.has_method("trigger_lightning"):
+			return "No weather node with trigger_lightning() found."
+		var strength := 1.0
+		if not args.is_empty() and args[0].is_valid_float():
+			strength = clampf(float(args[0]), 0.2, 2.0)
+		w.trigger_lightning(strength)
+		return "Lightning triggered (strength=%.2f)" % strength
+	, "env_lightning [0.2-2.0] - trigger a lightning flash")
+
+	# --- Sky shader details ---
+	register_number("env_milkyway", func(v):
+		var mat := _get_sky_material()
+		if mat == null:
+			print_warning("No sky ShaderMaterial found.")
+			return
+		mat.set_shader_parameter(&"milky_way_intensity", v)
+	, 0.0, 3.0, "env_milkyway <0-3> - Milky Way band intensity")
+
+	register_number("env_cirrus", func(v):
+		var dn := _get_day_night()
+		if dn and "base_cirrus" in dn:
+			dn.base_cirrus = v
+		var mat := _get_sky_material()
+		if mat:
+			mat.set_shader_parameter(&"cirrus_strength", v)
+	, 0.0, 1.5, "env_cirrus <0-1.5> - daytime cirrus cloud strength")
+
+	register_number("env_contrails", func(v):
+		var dn := _get_day_night()
+		if dn and "base_contrails" in dn:
+			dn.base_contrails = v
+		var mat := _get_sky_material()
+		if mat:
+			mat.set_shader_parameter(&"contrail_strength", v)
+	, 0.0, 1.5, "env_contrails <0-1.5> - daytime contrail strength")
+
+	register_number("env_sunrays", func(v):
+		var dn := _get_day_night()
+		if dn and "base_sun_rays" in dn:
+			dn.base_sun_rays = v
+		var mat := _get_sky_material()
+		if mat:
+			mat.set_shader_parameter(&"sun_rays", v)
+	, 0.0, 2.0, "env_sunrays <0-2> - daytime radial sun ray strength")
 
 	register_toggle("sha_wireframe", func(on): _set_debug_draw("sha_wireframe", Viewport.DEBUG_DRAW_WIREFRAME, on),
 		"sha_wireframe <0|1>")

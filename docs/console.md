@@ -2,13 +2,13 @@
 
 ## 1. Overview
 
-The developer console is an in-game text console for debugging and tuning while the game is running. It lets you toggle debug views, change car handling values live, teleport, change game speed, and more, without editing scripts or restarting.
+The developer console is an in-game text console for debugging and tuning while the game is running. It lets you toggle debug views, change car handling values live, adjust time of day and weather, teleport, change game speed, and more, without editing scripts or restarting.
 
 Key points:
 
 - It is an **autoload** (global singleton) named `Console`, so it exists in every scene.
 - It is **debug-build only**. In exported release builds it frees itself and does nothing.
-- Systems register their own commands. The console itself only contains engine-level commands (`env_`, `sha_`, `aud_`). Car commands (`pla_`) live in the car controller, and AI commands (`ai_`) will live in the AI manager.
+- Systems register their own commands. The console itself contains engine, environment, weather, shader, and audio commands (`env_`, `sha_`, `aud_`). Car commands (`pla_`) live in the car controller, and AI commands (`ai_`) will live in the AI manager.
 
 ## 2. Quick Start
 
@@ -21,6 +21,10 @@ Examples:
 
 ```
 env_draw_fps 1
+env_draw_weather 1
+env_time 22:30
+env_weather storm 1
+env_lightning 1.2
 pla_draw_pos 1
 env_timescale 0.3
 pla_set rear_grip_multiplier 0.8
@@ -60,7 +64,7 @@ Every command (except the general ones) starts with a prefix that tells you whic
 | *(none)* | General console utilities | `console.gd` |
 | `sha_` | Shaders and rendering debug views | `console.gd` |
 | `pla_` | Player / car | Car controller script |
-| `env_` | Environment and engine | `console.gd` |
+| `env_` | Environment, time, weather, sky details, and engine | `console.gd` |
 | `aud_` | Audio | `console.gd` |
 | `ai_` | AI | AI manager script (not yet implemented) |
 
@@ -77,21 +81,33 @@ Use the full prefix. For example the position readout is `pla_draw_pos`, not `dr
 | `clear` | Clear the console output |
 | `quit` | Exit the game |
 
-### 5.2 Environment (`env_`)
+### 5.2 Environment, Time, Weather & Sky (`env_`)
 
 | Command | Arguments | Description |
 | --- | --- | --- |
 | `env_draw_fps` | `<0\|1>` | Show frames per second on screen |
+| `env_draw_weather` | `<0\|1>` | Show FPS, clock time, weather preset, fog density, rain %, and snow % on screen |
 | `env_draw_hitbox` | `<0\|1>` | Colored overlay for all collision shapes (see note below) |
 | `env_timescale` | `<0-10>` | Game speed. `1` is normal, `0.3` is slow motion |
 | `env_vsync` | `<0\|1>` | Toggle vertical sync |
 | `env_maxfps` | `<0-1000>` | Frame cap. `0` is uncapped |
 | `env_reload` | none | Reload the current scene (also unpauses the game) |
-| `env_time` | `[0-24 \| HH:MM]` | Show the time of day, or set it. `6` is sunrise, `12` is noon, `18` is sunset. `6:30` also works |
+| `env_time` | `[0-24 \| HH:MM]` | Show the time of day, or set it. `0` is midnight, `6` is sunrise, `12` is noon, `18` is sunset. `6:30` also works |
 | `env_daylength` | `<1-3600>` | Seconds for one full day/night cycle |
+| `env_dayspeed` | `<-50-100>` | Day cycle speed multiplier (`1` is normal, negative runs backwards) |
+| `env_nightspeed` | `<0.1-20>` | Extra speed multiplier while it is night |
 | `env_daypause` | `<0\|1>` | Freeze or resume the time of day |
+| `env_weather` | `[preset] [instant 0\|1]` | Show or set weather (`clear`, `partly_cloudy`, `fog`, `overcast`, `rain`, `snow`, `storm`) |
+| `env_weather_cycle` | `<0\|1>` | Automatically cycle through weather presets |
+| `env_snow` | `<0-1>` | Set live snowfall intensity |
+| `env_fog` | `<0-0.1>` | Set live fog density |
+| `env_lightning` | `[0.2-2.0]` | Trigger a lightning flash |
+| `env_milkyway` | `<0-3>` | Adjust night-sky Milky Way band intensity |
+| `env_cirrus` | `<0-1.5>` | Adjust daytime cirrus wisp strength |
+| `env_contrails` | `<0-1.5>` | Adjust daytime contrail strength |
+| `env_sunrays` | `<0-2>` | Adjust daytime radial sun ray strength |
 
-The three day/night commands control the node in the `day_night` group (the `DirectionalLight3D` running `day_night.gd`). See section 8.1. If no node is in that group, they print a message and do nothing.
+The day/night commands control the node in the `day_night` group (the `DirectionalLight3D` running `day_night.gd`). The weather commands control the node in the `weather` group (`weather.gd`) and update the sky `ShaderMaterial` (`day_night.gdshader`). See section 8.1 and section 8.2. If a target node is not in its group, the command prints a warning or message and does nothing.
 
 **Note on `env_draw_hitbox`:** Godot only draws collision shapes for nodes created *after* the setting changes. After toggling it, run `env_reload` so the current scene picks it up.
 
@@ -201,7 +217,7 @@ The AI commands are specified but not yet implemented. They should be registered
 
 ```
 Console (autoload, CanvasLayer, layer 100)
-  |-- overlay Label        on-screen readouts (fps, position, ...)
+  |-- overlay Label        on-screen readouts (fps, weather, position, ...)
   |-- PanelContainer       the console window
         |-- RichTextLabel  output log
         |-- LineEdit       command input
@@ -298,19 +314,21 @@ The car controller registers all `pla_` commands in `_register_console_commands(
 
 ### 8.1 Day/night integration
 
-The `env_time`, `env_daylength` and `env_daypause` commands find the day/night node through a group, so the console has no hard dependency on the script.
+The `env_time`, `env_daylength`, `env_dayspeed`, `env_nightspeed`, `env_daypause`, and sky detail commands (`env_cirrus`, `env_contrails`, `env_sunrays`) find the day/night node through the `day_night` group.
 
-1. In `day_night.gd`, add this to `_ready()`:
+1. `day_night.gd` adds itself to the `"day_night"` group in `_ready()` (or you can tick the `day_night` group in the node's **Node > Groups** tab).
+2. The node exposes `time_of_day` (0–24 hours, where `0` is midnight, `6` is sunrise, `12` is noon, and `18` is sunset), `day_length_seconds`, `time_scale`, `night_time_scale`, and `paused`, along with base sky detail values (`base_sun_rays`, `base_cirrus`, `base_contrails`).
+3. When `world_environment` has a `Sky` using `day_night.gdshader`, `day_night.gd` also drives the sky shader parameters (`milky_way_tilt_deg`, `meteor_frequency`, `sun_rays`, `day_haze_strength`, `cirrus_strength`, and `contrail_strength`) and `weather_light_mult`.
 
-```gdscript
-add_to_group("day_night")
-```
+### 8.2 Weather integration
 
-   Or tick the `day_night` group in the node's **Node > Groups** tab.
-2. The node needs the exported variables `time_of_day` (0-1), `day_length_seconds` and `paused`. The console writes to them directly.
-3. `time_of_day` is 0 at midnight, 0.25 at sunrise, 0.5 at noon and 0.75 at sunset, so `env_time 6` is sunrise.
+The `env_weather`, `env_weather_cycle`, `env_snow`, `env_fog`, and `env_lightning` commands look for a node in the `"weather"` group running `weather.gd` (and read `env_milkyway` from the active sky `ShaderMaterial`).
 
-### 8.2 On-foot controller integration
+1. `weather.gd` adds itself to the `"weather"` group in `_ready()` and auto-discovers `day_night` and `world_environment` if not assigned in the Inspector.
+2. Presets include `clear`, `partly_cloudy`, `fog`, `overcast`, `rain`, `snow`, and `storm`, with smooth blending (`transition_duration`) and optional auto-cycling (`auto_cycle`).
+3. When `snow_particles` or `rain_particles` are left unassigned in the Inspector, `weather.gd` creates camera-following `GPUParticles3D` emitters using `p.draw_pass_1 = mesh` and `BaseMaterial3D.BILLBOARD_ENABLED` for compatibility.
+
+### 8.3 On-foot controller integration
 
 If the player is a `CharacterBody3D` such as `on_foot.gd`, it needs the same input block as the car, or typing in the console moves the player and a click outside the panel re-captures the mouse.
 
@@ -356,7 +374,9 @@ In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is fa
 | `sha_wireframe` shows nothing | Renderer-dependent. Try `sha_unshaded` or `sha_normals`. |
 | `aud_music` / `aud_sfx` say the bus doesn't exist | Create audio buses named exactly `Music` and `SFX`. |
 | `No day/night node found` | The light isn't in the `day_night` group. See section 8.1. |
-| Typing moves the player, or clicking re-captures the mouse | The on-foot controller doesn't check `Console.is_open`. See section 8.2. |
+| `No weather node found` | The weather node isn't in the `weather` group or `weather.gd` hasn't been added to the scene. See section 8.2. |
+| Snow or rain particles error on setup | Ensure `p.draw_pass_1 = mesh` and `BaseMaterial3D.BILLBOARD_ENABLED` are used in `weather.gd`. |
+| Typing moves the player, or clicking re-captures the mouse | The on-foot controller doesn't check `Console.is_open`. See section 8.3. |
 | Mixed indentation error in the car script | Don't mix tabs and spaces. The car script uses 4 spaces; `console.gd` uses tabs. |
 | `pla_set` says no property | Property names are case-sensitive and must be exported variables of the car script. Run `pla_list`. |
 | Console used after being freed | You called `Console` in a release build. Guard with `OS.is_debug_build()`. |
@@ -378,5 +398,5 @@ In `_ready()`, the console calls `queue_free()` when `OS.is_debug_build()` is fa
 5. Return a short confirmation string.
 6. If it changes car physics values, call `apply_settings()`.
 7. If several instances of the node can exist, make sure only one registers.
-8. If it controls an object found by group (like the day/night node), handle the "not found" case and print a message.
+8. If it controls an object found by group (like the day/night or weather node), handle the "not found" case and print a message.
 9. Add it to the command reference in this document.

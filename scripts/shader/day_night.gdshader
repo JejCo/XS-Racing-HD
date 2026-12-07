@@ -45,7 +45,7 @@ uniform float day_haze_strength   : hint_range(0.0, 1.5) = 0.35;
 uniform float cirrus_strength     : hint_range(0.0, 1.5) = 0.35;
 uniform float contrail_strength   : hint_range(0.0, 1.5) = 0.25;
 
-// Clouds. weather.gd drives cloud_coverage and storm.
+// Clouds & weather visuals. weather.gd drives these.
 // cloud_noise: NoiseTexture2D, FastNoiseLite (FBM), 512x512, Seamless ON.
 uniform sampler2D cloud_noise : repeat_enable, filter_linear;
 uniform float cloud_coverage : hint_range(0.0, 1.0) = 0.35;
@@ -53,6 +53,9 @@ uniform float cloud_softness : hint_range(0.01, 0.5) = 0.15;
 uniform float cloud_scale    : hint_range(0.05, 2.0) = 0.25;
 uniform vec2  cloud_wind = vec2(0.008, 0.003);
 uniform float storm : hint_range(0.0, 1.0) = 0.0;
+uniform float lightning_flash : hint_range(0.0, 2.5) = 0.0;
+uniform float fog_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec3  fog_color : source_color = vec3(0.76, 0.82, 0.88);
 
 // East (+X) at 6:00, overhead at 12:00, west (-X) at 18:00.
 // Must stay identical to get_sun_dir() in day_night.gd.
@@ -60,10 +63,10 @@ vec3 get_sun_dir(float t) {
 	float e = ((t - 6.0) / 24.0) * TAU;
 	vec3 d = vec3(cos(e), sin(e), 0.0);
 
-	float a = radians(path_tilt_degrees);   // same as Vector3.rotated(RIGHT, a)
+	float a = radians(path_tilt_degrees);
 	d = vec3(d.x, d.y * cos(a) - d.z * sin(a), d.y * sin(a) + d.z * cos(a));
 
-	float b = radians(compass_offset_degrees);   // same as Vector3.rotated(UP, b)
+	float b = radians(compass_offset_degrees);
 	d = vec3(d.x * cos(b) + d.z * sin(b), d.y, -d.x * sin(b) + d.z * cos(b));
 	return normalize(d);
 }
@@ -131,13 +134,12 @@ float get_stars(vec3 dir, float night_amt, float t_sec) {
 		return 0.0;
 	}
 	float dist = length(local);
-	float star = 1.0 - smoothstep(0.02, 0.22, dist);   // edge0 < edge1 is the defined order
+	float star = 1.0 - smoothstep(0.02, 0.22, dist);
 	float twinkle = 0.75 + 0.25 * sin(t_sec * star_twinkle + h * 62.8318);
 	float above_horizon = smoothstep(0.02, 0.25, dir.y);
 	return star * twinkle * above_horizon * night_amt;
 }
 
-// Tilted galactic coordinate space for the Milky Way band
 vec3 to_galactic(vec3 dir) {
 	float tilt = radians(milky_way_tilt_deg);
 	vec3 g = vec3(
@@ -154,18 +156,15 @@ vec3 get_milky_way(vec3 dir, float night_amt) {
 	}
 	vec3 gdir = to_galactic(dir);
 
-	// Band concentrated near galactic latitude gdir.y == 0
 	float lat = abs(gdir.y);
 	float warp = (fbm3(gdir * 3.5) - 0.5) * 0.22;
 	float band = exp(-pow((lat + warp) * 5.2, 2.0));
 
-	// Clumpy star clouds and dark dust lane
 	float clouds = fbm3(gdir * 6.0 + vec3(0.0, 0.0, 4.2));
 	float fine_stars = noise3(gdir * 28.0);
 	float dust_lane = smoothstep(0.38, 0.68, noise3(gdir * 9.5 + vec3(2.1, -1.4, 0.8)));
 	float dust_mask = mix(1.0, 0.35, dust_lane * exp(-pow((lat + warp) * 14.0, 2.0)));
 
-	// Brighter bulge toward one galactic longitude
 	float core_focus = pow(max(dot(gdir, normalize(vec3(0.75, 0.0, 0.66))), 0.0), 4.0);
 
 	vec3 base_col = mix(milky_way_arm_col, milky_way_core_col, clamp(core_focus * 0.85 + clouds * 0.35, 0.0, 1.0));
@@ -181,7 +180,6 @@ vec3 get_galaxies(vec3 dir, float night_amt) {
 		return vec3(0.0);
 	}
 
-	// Sparse celestial cells holding small spiral/elliptical galaxies
 	vec3 cell = floor(dir * 18.0);
 	vec3 cell_center = normalize(cell + 0.5);
 	float h = hash31(cell);
@@ -189,7 +187,6 @@ vec3 get_galaxies(vec3 dir, float night_amt) {
 		return vec3(0.0);
 	}
 
-	// Build local tangent basis around the galaxy center
 	vec3 up_ref = abs(cell_center.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
 	vec3 tangent = normalize(cross(up_ref, cell_center));
 	vec3 bitangent = cross(cell_center, tangent);
@@ -197,7 +194,6 @@ vec3 get_galaxies(vec3 dir, float night_amt) {
 	vec3 delta = dir - cell_center;
 	vec2 uv = vec2(dot(delta, tangent), dot(delta, bitangent)) * 42.0;
 
-	// Tilt and stretch into an elliptical/spiral disk
 	float ang = h * TAU;
 	float ca = cos(ang);
 	float sa = sin(ang);
@@ -220,11 +216,10 @@ vec3 get_planets(vec3 dir, float night_amt) {
 		return vec3(0.0);
 	}
 
-	// A few bright wandering planets near a tilted ecliptic plane
-	vec3 p1 = normalize(vec3(0.62, 0.48, 0.62));    // warm amber/mars-like
-	vec3 p2 = normalize(vec3(-0.74, 0.55, 0.39));   // bright cream/jupiter-like
-	vec3 p3 = normalize(vec3(0.18, 0.72, -0.67));   // pale gold/saturn-like
-	vec3 p4 = normalize(vec3(-0.42, 0.38, -0.82));  // cool ice-blue/neptune-like
+	vec3 p1 = normalize(vec3(0.62, 0.48, 0.62));
+	vec3 p2 = normalize(vec3(-0.74, 0.55, 0.39));
+	vec3 p3 = normalize(vec3(0.18, 0.72, -0.67));
+	vec3 p4 = normalize(vec3(-0.42, 0.38, -0.82));
 
 	float d1 = smoothstep(0.99965, 0.99992, max(dot(dir, p1), 0.0));
 	float d2 = smoothstep(0.99955, 0.99990, max(dot(dir, p2), 0.0));
@@ -246,7 +241,6 @@ vec3 get_meteors(vec3 dir, float night_amt, float t_sec) {
 		return vec3(0.0);
 	}
 
-	// 4.5-second cycle per meteor slot
 	float cycle_len = 4.5;
 	float cycle_id = floor(t_sec / cycle_len);
 	float cycle_t = fract(t_sec / cycle_len);
@@ -256,7 +250,6 @@ vec3 get_meteors(vec3 dir, float night_amt, float t_sec) {
 		return vec3(0.0);
 	}
 
-	// Active during first 28% of the cycle
 	float active = step(cycle_t, 0.28);
 	if (active <= 0.0) {
 		return vec3(0.0);
@@ -282,13 +275,11 @@ vec3 get_meteors(vec3 dir, float night_amt, float t_sec) {
 	return vec3(0.85, 0.93, 1.0) * streak * fade * 3.5 * night_amt;
 }
 
-// High-altitude wispy cirrus clouds for daytime/twilight depth
 float get_cirrus(vec3 dir, float t_sec) {
 	if (dir.y <= 0.05) {
 		return 0.0;
 	}
 	vec2 uv = dir.xz / (dir.y + 0.35) * 0.55 + cloud_wind * 1.8 * t_sec;
-	// Stretch along one axis for fibrous streaks
 	vec3 p1 = vec3(uv.x * 1.4, uv.y * 5.2, t_sec * 0.004);
 	vec3 p2 = vec3(uv.x * 2.8 + 4.1, uv.y * 9.5 - 2.3, t_sec * 0.006);
 	float wisp = fbm3(p1) * 0.65 + noise3(p2) * 0.35;
@@ -296,13 +287,11 @@ float get_cirrus(vec3 dir, float t_sec) {
 	return mask;
 }
 
-// Subtle aircraft contrails across the upper sky
 float get_contrails(vec3 dir, float t_sec) {
 	if (dir.y <= 0.12 || contrail_strength <= 0.001) {
 		return 0.0;
 	}
 	vec2 p = dir.xz / (dir.y + 0.45);
-	// Rotate coordinates for an angled flight path + slow wind drift
 	float ang = 0.52;
 	vec2 r = vec2(
 		p.x * cos(ang) - p.y * sin(ang),
@@ -313,7 +302,6 @@ float get_contrails(vec3 dir, float t_sec) {
 	float spread = 0.008 + 0.012 * clamp(fract(t_sec * 0.015), 0.0, 1.0);
 	float line = exp(-(line_dist * line_dist) / (spread * spread));
 
-	// Break up along the trail with soft noise
 	float breakup = smoothstep(0.25, 0.75, noise3(vec3(r * 6.0, 1.7)));
 	float bounds = smoothstep(-0.9, -0.4, r.x) * (1.0 - smoothstep(0.3, 0.85, r.x));
 	float above_horizon = smoothstep(0.12, 0.35, dir.y);
@@ -326,12 +314,9 @@ void sky() {
 	vec3 sun_dir = get_sun_dir(time_of_day);
 	vec3 moon_dir = -sun_dir;
 
-	// Sky color blending across 24h
 	float up = clamp(dir.y, 0.0, 1.0);
 	float horizon_mix = pow(1.0 - up, horizon_curve);
 
-	// x * x instead of pow(x, 2.0): pow() with a negative base is undefined in GLSL,
-	// which broke the dawn blend before 6:00 and the dusk blend before 18:00 on some GPUs.
 	float dx = (time_of_day - 6.0) / 1.4;
 	float ux = (time_of_day - 18.0) / 1.4;
 	float day_amt = clamp(sin(((time_of_day - 6.0) / 12.0) * PI), 0.0, 1.0);
@@ -398,7 +383,7 @@ void sky() {
 
 		float thr = 1.0 - cloud_coverage;
 		float dens = smoothstep(thr, thr + cloud_softness, n);
-		float thin = 1.0 - smoothstep(thr, thr + 0.35, n);   // thin edges catch more light
+		float thin = 1.0 - smoothstep(thr, thr + 0.35, n);
 
 		float light_amt = clamp(day_amt + (dawn_amt + dusk_amt) * 0.7, 0.0, 1.0);
 		float silver = pow(sun_dot, 6.0) * sun_vis;
@@ -409,12 +394,20 @@ void sky() {
 		vec3 night_cloud = night_horizon * 1.8 + moon_color * pow(moon_dot, 6.0) * 0.25 * moon_vis * clear;
 		vec3 cloud_col = mix(night_cloud, day_cloud, light_amt);
 
-		// Sunrise / sunset tint, strongest toward the sun
 		float twi = clamp(dawn_amt + dusk_amt, 0.0, 1.0);
 		cloud_col = mix(cloud_col, horizon * 1.2, twi * (0.3 + 0.7 * pow(sun_dot, 3.0)) * 0.7);
 
-		dens *= smoothstep(0.0, 0.15, dir.y);   // fade into the horizon
+		// Lightning illumination inside clouds/storm sky
+		cloud_col += vec3(0.78, 0.86, 1.0) * lightning_flash * (0.35 + 0.65 * dens);
+
+		dens *= smoothstep(0.0, 0.15, dir.y);
 		col = mix(col, cloud_col, dens * 0.95);
+	}
+
+	// Sky fog / mist blend near horizon for fog, rain, and snow
+	if (fog_amount > 0.001) {
+		float sky_fog_mask = pow(1.0 - up, 2.2) * clamp(fog_amount, 0.0, 1.0);
+		col = mix(col, fog_color, sky_fog_mask);
 	}
 
 	COLOR = col;

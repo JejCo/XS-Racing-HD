@@ -9,6 +9,8 @@ signal checkpoint_reached(index: int, time: float, delta: float)
 ## delta = seconds versus the previous best lap. NAN on the first lap.
 signal lap_completed(lap: int, time: float, is_best: bool, delta: float)
 signal race_finished(total_time: float)
+## Emitted whenever the running order changes. Array of racer nodes, 1st place first.
+signal positions_changed(order: Array)
 
 ## Bodies in this group trigger the line and checkpoints (add the player to it in player.tscn)
 @export var player_group := "player"
@@ -32,12 +34,17 @@ var split_times: Array[float] = []   # this lap, time at each checkpoint passed 
 var best_splits: Array[float] = []   # same, for your best lap
 var lap_times: Array[float] = []     # every completed lap in the current race
 
+# --- Race positions (all racers, AI + player) ---
+var progress := {}          # racer node -> {"laps": int, "cp": int, "finished": bool, "finish_order": int}
+var order: Array = []       # racers sorted 1st..last
+var _finish_count := 0
+
 var _next_checkpoint := 0
 var _respawn_transform := Transform3D.IDENTITY
 
 
 func _ready() -> void:
-    add_to_group("lap_manager")   # lets the HUD find this node
+    add_to_group("lap_manager")   # lets the HUD and race manager find this node
 
     for child in get_children():
         if child is Area3D:
@@ -60,11 +67,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
     if running:
         current_time += delta
+    _update_positions()
     if InputMap.has_action(respawn_action) and Input.is_action_just_pressed(respawn_action):
         respawn()
 
 
 func _on_start_finish_entered(body: Node3D) -> void:
+    _racer_start_finish(body)   # runs for every registered racer
     if not body.is_in_group(player_group):
         return
     if not running:
@@ -78,6 +87,7 @@ func _on_start_finish_entered(body: Node3D) -> void:
 
 
 func _on_checkpoint_entered(body: Node3D, index: int) -> void:
+    _racer_checkpoint(body, index)   # runs for every registered racer
     if not body.is_in_group(player_group) or not running:
         return
     if index != _next_checkpoint:
@@ -145,6 +155,7 @@ func respawn() -> void:
 
 
 ## Stops the timer and clears the current race (keeps your best lap and splits).
+## Racers must be registered again afterwards.
 func reset_run() -> void:
     running = false
     current_time = 0.0
@@ -152,6 +163,7 @@ func reset_run() -> void:
     lap_times.clear()
     _next_checkpoint = 0
     split_times.clear()
+    clear_racers()
     if start_finish:
         _respawn_transform = _spawn_transform(start_finish)
 
@@ -163,6 +175,74 @@ func reset_all() -> void:
     best_time = INF
     best_splits.clear()
 
+
+# ----------------------------------------------------------------------------
+# Race positions
+# ----------------------------------------------------------------------------
+
+func register_racer(racer: Node3D) -> void:
+    progress[racer] = {"laps": 0, "cp": 0, "finished": false, "finish_order": 0}
+
+
+func clear_racers() -> void:
+    progress.clear()
+    order.clear()
+    _finish_count = 0
+
+
+## 1 = first place. Returns 0 if the racer isn't registered.
+func get_race_position(racer: Node3D) -> int:
+    return order.find(racer) + 1
+
+
+func _racer_start_finish(body: Node3D) -> void:
+    if not progress.has(body) or progress[body].finished:
+        return
+    var p = progress[body]
+    if p.cp < checkpoints.size():
+        return   # missed a checkpoint, lap doesn't count
+    p.laps += 1
+    p.cp = 0
+    if total_laps > 0 and p.laps >= total_laps:
+        p.finished = true
+        _finish_count += 1
+        p.finish_order = _finish_count
+
+
+func _racer_checkpoint(body: Node3D, index: int) -> void:
+    if not progress.has(body) or progress[body].finished:
+        return
+    if index == progress[body].cp:
+        progress[body].cp += 1
+
+
+func _racer_score(racer: Node3D) -> float:
+    var p = progress[racer]
+    if p.finished:
+        return 1.0e9 - p.finish_order   # finished racers keep their finishing order
+    var target: Area3D = checkpoints[p.cp] if p.cp < checkpoints.size() else start_finish
+    var dist := racer.global_position.distance_to(target.global_position)
+    # laps matter most, then checkpoints passed, then how close you are to the next one
+    return p.laps * 1.0e6 + p.cp * 1.0e4 - dist
+
+
+func _update_positions() -> void:
+    if progress.is_empty():
+        return
+    # drop racers that have been freed
+    for r in progress.keys():
+        if not is_instance_valid(r):
+            progress.erase(r)
+    if progress.is_empty():
+        return
+    var new_order: Array = progress.keys()
+    new_order.sort_custom(func(a, b): return _racer_score(a) > _racer_score(b))
+    if new_order != order:
+        order = new_order
+        positions_changed.emit(order)
+
+
+# ----------------------------------------------------------------------------
 
 func _spawn_transform(area: Area3D) -> Transform3D:
     # Faces the same way as the trigger's rotation around Y, so rotate your triggers
