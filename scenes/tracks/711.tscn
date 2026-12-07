@@ -133,39 +133,98 @@ script = ExtResource("5_x4p7x")
 paused = true
 time_scale = 2.200000000000003
 milky_way_base_tilt_deg = 10.462000000000003
-celestial_drift_deg_per_day = 10.392000000000003
+celestial_drift_deg_per_day = 10.392000000000005
 base_sun_rays = 0.128
 base_contrails = 0.445
 base_meteor_freq = 0.412
 
 [node name="env_light" type="Node" parent="WorldEnvironment" unique_id=1080121999]
 
-[node name="standlight1" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=1326234053]
+[node name="StandLights" type="Node" parent="WorldEnvironment/env_light" unique_id=503759608]
+
+[node name="standlight1" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=1326234053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 76.38773)
 light_energy = 8.805
 omni_range = 46.88685
 
-[node name="standlight2" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=558609136]
+[node name="standlight2" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=558609136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 43.667164)
 light_energy = 8.805
 omni_range = 27.72798
 
-[node name="standlight3" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=374424233]
+[node name="standlight3" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=374424233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.27269, 12.897813, 15.949165)
 light_energy = 8.805
 omni_range = 50.124702
 
-[node name="standlight4" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=974042012]
+[node name="standlight4" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=974042012]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.473131, 12.897813, 33.00727)
 light_energy = 8.805
 omni_range = 46.88685
 
-[node name="standlight5" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=88317288]
+[node name="standlight5" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=88317288]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.47313, 12.897813, 65.727844)
 light_energy = 8.805
 omni_range = 27.72798
 
-[node name="standlight6" type="OmniLight3D" parent="WorldEnvironment/env_light" unique_id=2131325765]
+[node name="standlight6" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=2131325765]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.473127, 12.897813, 93.44584)
 light_energy = 8.805
 omni_range = 50.124702
+
+[node name="standlight7" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=408296397]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -37.900753, 16.218288, 159.16864)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="standlight8" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=776741203]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31.183195, 16.218288, 170.90741)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="standlight9" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=858508318]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -22.022894, 16.218288, 179.7963)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="standlight10" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=616729710]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.759113, 16.218288, 186.37813)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="standlight11" type="OmniLight3D" parent="WorldEnvironment/env_light/StandLights" unique_id=208551293]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.70591, 16.218288, 175.37846)
+light_energy = 8.805
+omni_range = 50.124702
+
+[node name="FerrisLights" type="Node" parent="WorldEnvironment/env_light" unique_id=1983785890]
+
+[node name="ferrislight_y" type="OmniLight3D" parent="WorldEnvironment/env_light/FerrisLights" unique_id=907069969]
+transform = Transform3D(1, 0, 0, 0, 0.84112, -0.54084855, 0, 0.54084855, 0.84112, 87.7445, 4.257653, 154.82263)
+light_color = Color(1, 0.8963143, 0, 1)
+light_energy = 150.0
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.525
+distance_fade_enabled = true
+omni_range = 31.233294
+
+[node name="ferrislight_y1" type="OmniLight3D" parent="WorldEnvironment/env_light/FerrisLights" unique_id=1505072849]
+transform = Transform3D(1, 0, 0, 0, 0.84112, -0.54084855, 0, 0.54084855, 0.84112, 78.71687, 11.835496, -54.07461)
+light_color = Color(1, 0.8963143, 0, 1)
+light_energy = 150.0
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.525
+distance_fade_enabled = true
+omni_range = 31.233294
+
+[node name="ferrislight_y2" type="OmniLight3D" parent="WorldEnvironment/env_light/FerrisLights" unique_id=2105009855]
+transform = Transform3D(1, 0, 0, 0, 0.84112, -0.54084855, 0, 0.54084855, 0.84112, -54.278442, 11.835496, -159.40106)
+light_color = Color(1, 0.8963143, 0, 1)
+light_energy = 150.0
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.525
+distance_fade_enabled = true
+omni_range = 31.233294
