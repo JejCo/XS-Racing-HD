@@ -29,11 +29,22 @@ extends DirectionalLight3D
 @export var ambient_day := 1.0
 @export var ambient_night := 0.15
 
+@export_group("Sky Details")
+@export_range(-90.0, 90.0) var milky_way_base_tilt_deg := 32.0
+## How many degrees the Milky Way band tilts per full 24h day.
+@export_range(-45.0, 45.0) var celestial_drift_deg_per_day := 1.5
+@export_range(0.0, 2.0) var base_sun_rays := 0.35
+@export_range(0.0, 1.5) var base_day_haze := 0.35
+@export_range(0.0, 1.5) var base_cirrus := 0.35
+@export_range(0.0, 1.5) var base_contrails := 0.25
+@export_range(0.0, 1.0) var base_meteor_freq := 0.25
+
 ## Set by weather.gd (1 = clear, lower = darker).
 var weather_light_mult := 1.0
 
 var _sky_mat: ShaderMaterial
 var _env: Environment
+var _celestial_drift_accum := 0.0
 
 
 func _ready() -> void:
@@ -58,8 +69,10 @@ func _process(delta: float) -> void:
 		# Blend toward night_time_scale around sunset/sunrise so the speed doesn't jump
 		var night_blend := 1.0 - smoothstep(-0.1, 0.1, get_sun_dir(time_of_day).y)
 		var speed := time_scale * lerpf(1.0, night_time_scale, night_blend)
+		var day_delta := d * speed * 24.0 / maxf(day_length_seconds, 0.1)
 
-		time_of_day = fposmod(time_of_day + d * speed * 24.0 / maxf(day_length_seconds, 0.1), 24.0)
+		time_of_day = fposmod(time_of_day + day_delta, 24.0)
+		_celestial_drift_accum = wrapf(_celestial_drift_accum + (day_delta / 24.0) * celestial_drift_deg_per_day, -90.0, 90.0)
 	_apply()
 
 
@@ -81,6 +94,11 @@ func get_clock_text() -> String:
 	return "%02d:%02d" % [int(time_of_day) % 24, int(fmod(time_of_day, 1.0) * 60.0)]
 
 
+func _set_sky_param(param_name: StringName, value: Variant) -> void:
+	if _sky_mat:
+		_sky_mat.set_shader_parameter(param_name, value)
+
+
 func _apply() -> void:
 	var dir := get_sun_dir(time_of_day)
 
@@ -90,13 +108,27 @@ func _apply() -> void:
 	var sun_h := dir.y
 	var day := smoothstep(-0.1, 0.2, sun_h)
 	var twilight := smoothstep(-0.25, 0.0, sun_h) * (1.0 - smoothstep(0.0, 0.35, sun_h))
+	var clear_amt := clampf(weather_light_mult, 0.0, 1.0)
 
 	light_energy = day_energy * smoothstep(-0.02, 0.15, sun_h) * weather_light_mult
 	light_color = day_color.lerp(twilight_color, twilight)
 
 	if _env:
 		_env.ambient_light_energy = lerpf(ambient_night, ambient_day, day) * lerpf(1.0, weather_light_mult, 0.5)
+
 	if _sky_mat:
-		_sky_mat.set_shader_parameter("time_of_day", time_of_day)
-		_sky_mat.set_shader_parameter("path_tilt_degrees", path_tilt_degrees)
-		_sky_mat.set_shader_parameter("compass_offset_degrees", compass_offset_degrees)
+		_set_sky_param(&"time_of_day", time_of_day)
+		_set_sky_param(&"path_tilt_degrees", path_tilt_degrees)
+		_set_sky_param(&"compass_offset_degrees", compass_offset_degrees)
+
+		# Night sky & celestial drift
+		var mw_tilt := clampf(milky_way_base_tilt_deg + _celestial_drift_accum, -90.0, 90.0)
+		_set_sky_param(&"milky_way_tilt_deg", mw_tilt)
+		_set_sky_param(&"meteor_frequency", base_meteor_freq * clear_amt)
+
+		# Daytime atmospheric & upper-sky details
+		var low_sun_boost := 1.0 + twilight * 0.65
+		_set_sky_param(&"sun_rays", base_sun_rays * low_sun_boost * clear_amt)
+		_set_sky_param(&"day_haze_strength", base_day_haze * (1.0 + twilight * 0.4) * lerpf(0.6, 1.2, clear_amt))
+		_set_sky_param(&"cirrus_strength", base_cirrus * clear_amt)
+		_set_sky_param(&"contrail_strength", base_contrails * smoothstep(0.35, 0.85, clear_amt))
