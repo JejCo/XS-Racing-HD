@@ -11,6 +11,14 @@ extends Button
 @export var auto_reveal_on_ready: bool = false
 @export var reveal_duration: float = 0.65
 
+@export_group("Audio")
+@export var hover_sound: AudioStream
+@export var press_sound: AudioStream
+@export var pitch_jitter: float = 0.06
+@export var hover_volume_db: float = -4.0
+@export var press_volume_db: float = 0.0
+@export var audio_bus: StringName = &"Master"
+
 var _target_hover: float = 0.0
 var _target_press: float = 0.0
 var _hover: float = 0.0
@@ -18,9 +26,13 @@ var _press: float = 0.0
 var _press_flash: float = 0.0
 var _glitch: float = 0.0
 
+var _hover_player: AudioStreamPlayer
+var _press_player: AudioStreamPlayer
+
 
 func _ready() -> void:
 	flat = true
+	_setup_audio_players()
 
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
@@ -89,7 +101,33 @@ func trigger_glitch(intensity: float = 0.75, duration: float = 0.25) -> void:
 	).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 
 
+func _setup_audio_players() -> void:
+	if hover_sound:
+		_hover_player = AudioStreamPlayer.new()
+		_hover_player.stream = hover_sound
+		_hover_player.volume_db = hover_volume_db
+		_hover_player.bus = audio_bus
+		add_child(_hover_player)
+
+	if press_sound:
+		_press_player = AudioStreamPlayer.new()
+		_press_player.stream = press_sound
+		_press_player.volume_db = press_volume_db
+		_press_player.bus = audio_bus
+		add_child(_press_player)
+
+
+func _play_with_pitch_variation(player: AudioStreamPlayer) -> void:
+	if not player or not player.stream:
+		return
+	var jitter := randf_range(-pitch_jitter, pitch_jitter)
+	player.pitch_scale = maxf(0.1, 1.0 + jitter)
+	player.play()
+
+
 func _on_mouse_entered() -> void:
+	if _target_hover < 0.5:
+		_play_with_pitch_variation(_hover_player)
 	_target_hover = 1.0
 
 
@@ -101,6 +139,7 @@ func _on_mouse_exited() -> void:
 func _on_button_down() -> void:
 	_target_press = 1.0
 	_press_flash = 1.0
+	_play_with_pitch_variation(_press_player)
 
 
 func _on_button_up() -> void:

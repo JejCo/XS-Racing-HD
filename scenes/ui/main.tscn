@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://dho10p8mk8k44" path="res://scripts/shader/buuon.gdshader" id="3_jvuow"]
 [ext_resource type="Texture2D" uid="uid://cb2hkd6yfcn7n" path="res://assets/img/sys/logo copy.png" id="4_jvuow"]
 [ext_resource type="Script" uid="uid://cxjbh7p46i7p7" path="res://scripts/util/btn_anim.gd" id="5_aain1"]
+[ext_resource type="AudioStream" uid="uid://drtyhwaqew6r3" path="res://assets/sounds/env/shuttle.wav" id="7_f8067"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f8067"]
 shader = ExtResource("3_jvuow")
@@ -34,7 +35,7 @@ shader_parameter/wave_speed = 4.5
 shader_parameter/idle_breathe_alpha = 0.12
 shader_parameter/breathe_speed = 2.8800001368
 shader_parameter/laser_color = Color(0.65, 0.98, 1, 0.95)
-shader_parameter/laser_width = 0.38100001739898004
+shader_parameter/laser_width = 0.38100001739898
 shader_parameter/laser_angle = 0.45
 shader_parameter/laser_speed = 0.7010002707975005
 shader_parameter/laser_repeat_gap = 4.0
@@ -46,7 +47,7 @@ shader_parameter/outline_width = 0.9
 shader_parameter/shadow_color = Color(0, 0.02, 0.08, 0.75)
 shader_parameter/shadow_offset_px = Vector2(3, 4)
 shader_parameter/glow_color = Color(0, 0.88, 1, 0.85)
-shader_parameter/glow_radius = 1.1780000559550001
+shader_parameter/glow_radius = 1.178000055955
 shader_parameter/glow_intensity = 0.9
 shader_parameter/glow_pulse_speed = 3.2
 shader_parameter/scanline_density = 9.8130004661175
@@ -169,6 +170,8 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_wuxg6")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_c031c")
 text = "Press Start"
 script = ExtResource("5_aain1")
+hover_glitch_burst = 0.0
+press_sound = ExtResource("7_f8067")
 
 [node name="Start" type="Label" parent="." unique_id=1875640683]
 visible = false
