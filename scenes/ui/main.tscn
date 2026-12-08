@@ -1,9 +1,85 @@
 [gd_scene format=3 uid="uid://bxsovehxjd5rd"]
 
+[ext_resource type="Texture2D" uid="uid://dxvdo5rcmad5n" path="res://assets/img/ui/xslogobg.png" id="1_aain1"]
 [ext_resource type="AudioStream" uid="uid://cmfda6nibtkpr" path="res://assets/sounds/temp.mp3" id="1_vspwy"]
 [ext_resource type="Shader" uid="uid://b8lnewala5ii3" path="res://scripts/shader/text_fxt.gdshader" id="2_vspwy"]
 [ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="3_7n028"]
+[ext_resource type="Shader" uid="uid://dho10p8mk8k44" path="res://scripts/shader/buuon.gdshader" id="3_jvuow"]
 [ext_resource type="Texture2D" uid="uid://cb2hkd6yfcn7n" path="res://assets/img/sys/logo copy.png" id="4_jvuow"]
+[ext_resource type="Script" uid="uid://cxjbh7p46i7p7" path="res://scripts/util/btn_anim.gd" id="5_aain1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f8067"]
+shader = ExtResource("3_jvuow")
+shader_parameter/top_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/mid_color = Color(0.18, 0.84, 1, 1)
+shader_parameter/bottom_color = Color(0.05, 0.25, 0.62, 1)
+shader_parameter/horizon_pos = 0.06300000136256001
+shader_parameter/horizon_sharpness = 0.14
+shader_parameter/chrome_contrast = 1.15
+shader_parameter/gradient_mix = 1.0
+shader_parameter/bevel_highlight_color = Color(1, 1, 1, 0.85)
+shader_parameter/bevel_strength = 0.45
+shader_parameter/bevel_offset_px = 1.8
+shader_parameter/metal_grain_strength = 0.08
+shader_parameter/metal_grain_scale = 10.0
+shader_parameter/glint_density = 40.0
+shader_parameter/glint_intensity = 0.65
+shader_parameter/glint_speed = 0.0
+shader_parameter/italic_slant = 0.06700000784063997
+shader_parameter/letter_stretch_x = 1.0
+shader_parameter/perspective_x = 0.0
+shader_parameter/wave_amp = 1.4
+shader_parameter/wave_freq = 6.0
+shader_parameter/wave_speed = 4.5
+shader_parameter/idle_breathe_alpha = 0.12
+shader_parameter/breathe_speed = 2.8800001368
+shader_parameter/laser_color = Color(0.65, 0.98, 1, 0.95)
+shader_parameter/laser_width = 0.38100001739898004
+shader_parameter/laser_angle = 0.45
+shader_parameter/laser_speed = 0.7010002707975005
+shader_parameter/laser_repeat_gap = 4.0
+shader_parameter/secondary_sheen_mix = 1.0
+shader_parameter/speedline_density = 16.822000799045
+shader_parameter/speedline_strength = 0.050000002375
+shader_parameter/outline_color = Color(0.02, 0.08, 0.18, 0.95)
+shader_parameter/outline_width = 0.9
+shader_parameter/shadow_color = Color(0, 0.02, 0.08, 0.75)
+shader_parameter/shadow_offset_px = Vector2(3, 4)
+shader_parameter/glow_color = Color(0, 0.88, 1, 0.85)
+shader_parameter/glow_radius = 1.1780000559550001
+shader_parameter/glow_intensity = 0.9
+shader_parameter/glow_pulse_speed = 3.2
+shader_parameter/scanline_density = 9.8130004661175
+shader_parameter/scanline_strength = 0.69999998807907
+shader_parameter/scanline_scroll = 6.0
+shader_parameter/chroma_aberration = 1.3600000646
+shader_parameter/glitch_amount = 0.33600001596
+shader_parameter/glitch_speed = 30.0
+shader_parameter/glitch_rgb_split = 6.0
+shader_parameter/scan_wipe = 0.0
+shader_parameter/scan_wipe_edge = 0.06
+shader_parameter/hover_amount = 0.1590000075525
+shader_parameter/press_amount = 0.3850000182875
+shader_parameter/hover_top_color = Color(0.29114717, 0.5220405, 0.9372549, 1)
+shader_parameter/hover_bottom_color = Color(0.575233, 0, 1, 1)
+shader_parameter/hover_glow_color = Color(0.57942915, 0.2933681, 1, 1)
+shader_parameter/press_flash_color = Color(1, 0, 0.8719275, 0.69900006)
+shader_parameter/hover_lift_px = 2.5
+shader_parameter/hover_extra_slant = 0.06
+shader_parameter/hover_boost = 0.0
+shader_parameter/press_sink_px = 3.0
+shader_parameter/press_dim = 0.16
+shader_parameter/press_flash = 0.430000020425
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gdeyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c3ovu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m6lcf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wuxg6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c031c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aain1"]
 shader = ExtResource("2_vspwy")
@@ -31,6 +107,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1221537422]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_aain1")
+
 [node name="devlabel" type="Label" parent="." unique_id=1835280320]
 layout_mode = 1
 anchors_preset = 15
@@ -49,26 +131,6 @@ volume_db = -37.353
 autoplay = true
 bus = &"Music"
 
-[node name="Start" type="Label" parent="." unique_id=1875640683]
-material = SubResource("ShaderMaterial_aain1")
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -346.0
-offset_top = 258.0
-offset_right = 346.0
-offset_bottom = 389.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_7n028")
-theme_override_font_sizes/font_size = 100
-text = "Press Start"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1606991000]
 layout_mode = 1
 anchors_preset = 8
@@ -83,3 +145,48 @@ offset_bottom = 528.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_jvuow")
+
+[node name="Button" type="Button" parent="." unique_id=568598457]
+material = SubResource("ShaderMaterial_f8067")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -346.0
+offset_top = 264.0
+offset_right = 346.0
+offset_bottom = 395.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n028")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gdeyp")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_c3ovu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m6lcf")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wuxg6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c031c")
+text = "Press Start"
+script = ExtResource("5_aain1")
+
+[node name="Start" type="Label" parent="." unique_id=1875640683]
+visible = false
+material = SubResource("ShaderMaterial_aain1")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = 269.5
+offset_right = 388.0
+offset_bottom = 400.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7n028")
+theme_override_font_sizes/font_size = 100
+text = "Press Start"
+horizontal_alignment = 1
+vertical_alignment = 1
