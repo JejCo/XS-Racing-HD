@@ -21,6 +21,7 @@ Voljesvol - Remade the car sounds and handled all audio
 HWTschuiyaNathan - Provided a re recording of Jeff gordon's iconic lines
 Jeeves - Game scripting"
 config/version="0.0.1"
+run/main_scene="uid://c1qi8btnd3pci"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="XS Racing"
 config/features=PackedStringArray("4.8", "GL Compatibility")
@@ -31,6 +32,10 @@ config/icon="uid://cb2hkd6yfcn7n"
 config/macos_native_icon="res://assets/img/sys/logo-copy.icns"
 config/windows_native_icon="res://assets/img/sys/logo copy.ico"
 boot_splash/minimum_display_time=1500
+
+[audio]
+
+buses/default_bus_layout="uid://b64kbfvrd1gc"
 
 [autoload]
 

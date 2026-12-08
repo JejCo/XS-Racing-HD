@@ -22,6 +22,9 @@ extends Node3D
 ## Height added to each slot so wheels/feet don't spawn inside the road
 @export var spawn_height := 0.5
 @export var ai_count := 5
+## Your car's visible front is +Z. If the grid markers point their -Z down the track,
+## leave this on so cars are turned around when placed.
+@export var car_faces_plus_z := true
 @export var countdown_seconds := 3
 
 signal countdown_tick(value: int)   # 3, 2, 1, then 0 = GO
@@ -57,14 +60,20 @@ func start_race(on_foot: bool) -> void:
 
     for i in entries.size():
         var racer = entries[i].scene.instantiate()
+
+        # Set these BEFORE add_child so _ready() sees them (camera, debug overlay)
+        racer.is_player = entries[i].player
+        racer.grid_position = i + 1
+        if not entries[i].player and "debug_enabled" in racer:
+            racer.debug_enabled = false   # one debug overlay is enough
         add_child(racer)
 
         var t: Transform3D = slots[i].global_transform
         t.origin += Vector3.UP * spawn_height
+        if car_faces_plus_z and not on_foot:
+            t.basis = t.basis.rotated(Vector3.UP, PI)
         racer.global_transform = t
 
-        racer.is_player = entries[i].player
-        racer.grid_position = i + 1
         racer.add_to_group("racer")
         if entries[i].player:
             racer.add_to_group("player")   # only the player drives the lap timer

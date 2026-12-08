@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c1qi8btnd3pci"]
 
+[ext_resource type="Script" uid="uid://dx5goxa4stsn8" path="res://scripts/util/splashscreen.gd" id="1_jjoyr"]
+[ext_resource type="VideoStream" uid="uid://drpm324b8swht" path="res://assets/fmv/intro.ogv" id="2_uhfuu"]
+
 [node name="Control" type="Control" unique_id=1869736529]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +10,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jjoyr")
+next_scene = "uid://bxsovehxjd5rd"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1961115181]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_uhfuu")
+autoplay = true
+expand = true

@@ -26,10 +26,33 @@ var headbob_time = 0.0
 
 var wish_dir := Vector3.ZERO
 
+# --- Race interface (set by race_manager.gd) ---
+var is_player := true      # true keeps a lone test runner controllable
+var grid_position := 0
+var can_race := true
+# An AI runner writes its desired world-space direction here (length 0..1)
+var ai_wish_dir := Vector3.ZERO
+var speed_multiplier := 1.0
+var _boost_timer := 0.0
+var pitch := 0.0
+const MAX_PITCH := deg_to_rad(89.0)
+
+func set_race_enabled(enabled: bool) -> void:
+    can_race = enabled
+    if not enabled:
+        velocity = Vector3(0.0, velocity.y, 0.0)
+
+## Called by boost pads (same signature as the car).
+func apply_boost(_accel: float, duration: float, _bonus: float = 0.0) -> void:
+    speed_multiplier = 1.5
+    _boost_timer = duration
+
 func get_move_speed():
-    return sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+    var base := sprint_speed if (is_player and Input.is_action_pressed("sprint")) else walk_speed
+    return base * speed_multiplier
 
 func _ready():
+    $Camera3D.current = is_player   # only the player's runner uses a camera
     for child in $pla_body.find_children("*", "VisualInstance3D"):
         child.set_layer_mask_value(1, false)
         child.set_layer_mask_value(2, true)
@@ -44,6 +67,8 @@ func clip_velocity(normal: Vector3, overbounce : float, _delta : float):
         self.velocity -= normal * adjust  
 
 func _unhandled_input(event):
+    if not is_player:
+        return
     if event is InputEventMouseButton:
         Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
     elif event.is_action_pressed("ui_cancel"):
@@ -52,8 +77,8 @@ func _unhandled_input(event):
     if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
         if event is InputEventMouseMotion:
             rotate_y(-event.relative.x * look_sensitivity)
-            $Camera3D.rotate_x(event.relative.y * look_sensitivity)
-            $Camera3D.rotation.x = clamp($Camera3D.rotation.x, deg_to_rad(-90), deg_to_rad(90))	
+            pitch = clampf(pitch - event.relative.y * look_sensitivity, -MAX_PITCH, MAX_PITCH)
+            $Camera3D.rotation.x = pitch
 
 func _headbob_effect(delta):
     headbob_time += delta * self.velocity.length()
@@ -64,11 +89,23 @@ func _headbob_effect(delta):
     )
     
 func _physics_process(delta):
-    var input_dir = Input.get_vector("left","right","up","down").normalized()
-    wish_dir = self.global_transform.basis * Vector3(-input_dir.x, 0., -input_dir.y)
-    
+    if _boost_timer > 0.0:
+        _boost_timer -= delta
+        if _boost_timer <= 0.0:
+            speed_multiplier = 1.0
+
+    var wants_jump := false
+    if not can_race:
+        wish_dir = Vector3.ZERO            # holding on the grid (gravity still applies)
+    elif is_player:
+        var input_dir = Input.get_vector("left","right","up","down").normalized()
+        wish_dir = self.global_transform.basis * Vector3(-input_dir.x, 0., -input_dir.y)
+        wants_jump = Input.is_action_just_pressed("jump") or (auto_bhop and Input.is_action_pressed("jump"))
+    else:
+        wish_dir = ai_wish_dir
+
     if is_on_floor():
-        if Input.is_action_just_pressed("jump") or (auto_bhop and Input.is_action_pressed("jump")):
+        if wants_jump:
             self.velocity.y = jump_velocity
         _handle_ground_physics(delta)
     else: 

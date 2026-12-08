@@ -5,8 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://dixjxmtkmboem" path="res://scenes/player/player.tscn" id="2_5ksrc"]
 [ext_resource type="PackedScene" uid="uid://cda8ei02gk03m" path="res://assets/models/tracks/711/scenery/scenery.glb" id="3_aa6nw"]
 [ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="4_payb6"]
+[ext_resource type="Script" uid="uid://dqj8epqr147nd" path="res://scripts/env/boost_zone.gd" id="5_sh3ij"]
 [ext_resource type="Script" uid="uid://df45e22i6cjp3" path="res://scripts/env/day_night.gd" id="5_x4p7x"]
+[ext_resource type="Shader" uid="uid://c1nos3py7c746" path="res://scripts/shader/boost_pad.gdshader" id="6_qh7fj"]
 [ext_resource type="Script" uid="uid://bxonwix7bkv8g" path="res://scripts/env/lap_manager.gd" id="6_x4p7x"]
+[ext_resource type="AudioStream" uid="uid://da28bdffw0y60" path="res://assets/sounds/car/ENGRVRB2.WAV" id="10_3r67u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
 size = Vector3(23.699951, 7.078247, 1)
@@ -17,10 +20,36 @@ size = Vector3(21.268616, 11.242676, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6lcf"]
 size = Vector3(2.2114375, 76.801025, 68.78168)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wuxg6"]
+size = Vector3(3.9064484, 0.7406616, 16.731836)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3r67u"]
+render_priority = 0
+shader = ExtResource("6_qh7fj")
+shader_parameter/color_a = Color(1, 0.7092159, 0, 1)
+shader_parameter/color_b = Color(1, 0.662769, 0, 1)
+shader_parameter/intensity = 0.6650000315875
+shader_parameter/base_glow = 0.0
+shader_parameter/chevron_count = 4.000000142499999
+shader_parameter/chevron_slope = 0.5150000244625
+shader_parameter/chevron_width = 0.26400001091006
+shader_parameter/chevron_softness = 0.00999999977648
+shader_parameter/scroll_speed = 1.2
+shader_parameter/reverse = false
+shader_parameter/swap_uv = false
+shader_parameter/border_width = 0.06
+shader_parameter/border_strength = 0.0
+shader_parameter/edge_fade = 0.00999999977648
+shader_parameter/pulse_speed = 4.0
+shader_parameter/pulse_amount = 0.3690000175275
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gdeyp"]
+material = SubResource("ShaderMaterial_3r67u")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_igs58"]
 shader = ExtResource("4_payb6")
-shader_parameter/time_of_day = 16.7270007945325
-shader_parameter/path_tilt_degrees = -15.631997892519998
+shader_parameter/time_of_day = 11.394000541215
+shader_parameter/path_tilt_degrees = 8.610003258974999
 shader_parameter/compass_offset_degrees = 14.546009240935009
 shader_parameter/night_zenith = Color(0.01, 0.02, 0.06, 1)
 shader_parameter/night_horizon = Color(0.04, 0.07, 0.16, 1)
@@ -36,19 +65,19 @@ shader_parameter/sun_glow = 0.6410000304475
 shader_parameter/sun_rays = 0.0
 shader_parameter/moon_color = Color(0.75, 0.85, 1, 1)
 shader_parameter/moon_size = 0.002000000095
-shader_parameter/star_density = 438.8890184722275
+shader_parameter/star_density = 600.0
 shader_parameter/star_twinkle = 10.0
-shader_parameter/horizon_curve = 3.0
-shader_parameter/milky_way_intensity = 0.486000023085
-shader_parameter/milky_way_tilt_deg = 21.0910052768225
+shader_parameter/horizon_curve = 8.0
+shader_parameter/milky_way_intensity = 0.30400001444
+shader_parameter/milky_way_tilt_deg = -47.999998005
 shader_parameter/milky_way_core_col = Color(1, 0.78, 0.56, 1)
 shader_parameter/milky_way_arm_col = Color(0.36, 0.56, 0.95, 1)
-shader_parameter/galaxy_intensity = 0.0210000009975
+shader_parameter/galaxy_intensity = 0.0
 shader_parameter/planet_brightness = 0.0
-shader_parameter/meteor_frequency = 0.3210000152475
-shader_parameter/day_haze_strength = 0.1990000094525
-shader_parameter/cirrus_strength = 0.2350000111625
-shader_parameter/contrail_strength = 0.2800000133
+shader_parameter/meteor_frequency = 0.77600003686
+shader_parameter/day_haze_strength = 0.0
+shader_parameter/cirrus_strength = 0.2650000125875
+shader_parameter/contrail_strength = 0.2950000140125
 shader_parameter/cloud_coverage = 0.0
 shader_parameter/cloud_softness = 0.00999999977648
 shader_parameter/cloud_scale = 0.05000000074506
@@ -65,6 +94,10 @@ sky_material = SubResource("ShaderMaterial_igs58")
 background_mode = 2
 background_energy_multiplier = 1.28
 sky = SubResource("Sky_c3ovu")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
 
 [node name="Node3D" type="Node3D" unique_id=192928931]
 script = ExtResource("1_igs58")
@@ -95,6 +128,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.61273, 1.7602749, 14.3535
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.065216, 1.7602749, 8.828908)
 
 [node name="scenery" parent="Track" unique_id=1393536280 instance=ExtResource("3_aa6nw")]
+visible = false
 
 [node name="Triggers" type="Node" parent="." unique_id=1001749093]
 script = ExtResource("6_x4p7x")
@@ -120,6 +154,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.260437, 0, -158.2189)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32453156, -17.952515, -3.8054504)
 shape = SubResource("BoxShape3D_m6lcf")
 
+[node name="SpeedBoostZone" type="Area3D" parent="Triggers" unique_id=200984688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.97555, -12.982371, 39.145405)
+script = ExtResource("5_sh3ij")
+
+[node name="s_b_z_1" type="CollisionShape3D" parent="Triggers/SpeedBoostZone" unique_id=1535256917]
+transform = Transform3D(1, 0, 0, 0, 0.9228716, 0.38510785, 0, -0.38510785, 0.9228716, -0.03213501, 6.2144637, 18.299473)
+shape = SubResource("BoxShape3D_wuxg6")
+
+[node name="SpeedBoostZone2" type="Area3D" parent="Triggers" unique_id=776967444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.83543, 1.279923, 57.569958)
+script = ExtResource("5_sh3ij")
+
+[node name="s_b_z_2" type="CollisionShape3D" parent="Triggers/SpeedBoostZone2" unique_id=438442195]
+transform = Transform3D(1, 0, 0, 0, 0.9999945, 0.0033310056, 0, -0.0033310056, 0.9999945, 83.30684, 0.07842338, 23.651432)
+shape = SubResource("BoxShape3D_wuxg6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Triggers/SpeedBoostZone2" unique_id=1351875846]
+transform = Transform3D(-2.0164802, -0.009783964, 0.0012410572, -0.01956627, 1.0082754, 0.023762465, -0.00034856325, 0.0028128074, -8.513546, 83.44126, 0.025692701, 23.891697)
+mesh = SubResource("PlaneMesh_gdeyp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Triggers/SpeedBoostZone2" unique_id=1904617491]
+transform = Transform3D(-2.01648, -0.009783963, 0.00124106, -0.018171167, 0.9305108, -3.278663, 0.0072642295, -0.38829955, -7.8569326, 95.826584, -7.880176, -0.45610428)
+mesh = SubResource("PlaneMesh_gdeyp")
+
 [node name="player" parent="." unique_id=512190788 instance=ExtResource("2_5ksrc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.96811, 2.7235308, 9.066264)
 
@@ -130,13 +188,20 @@ environment = SubResource("Environment_gdeyp")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1573142746]
 script = ExtResource("5_x4p7x")
+time_of_day = 6.0
 paused = true
 time_scale = 2.200000000000003
-milky_way_base_tilt_deg = 10.462000000000003
-celestial_drift_deg_per_day = 10.392000000000005
-base_sun_rays = 0.128
-base_contrails = 0.445
-base_meteor_freq = 0.412
+path_tilt_degrees = 4.614999999999995
+compass_offset_degrees = 104.61500000000001
+day_energy = 1.44
+ambient_night = 1.665
+milky_way_base_tilt_deg = 21.230999999999995
+celestial_drift_deg_per_day = 45.0
+base_sun_rays = 0.077
+base_day_haze = 0.132
+base_cirrus = 0.145
+base_contrails = 0.637
+base_meteor_freq = 0.694
 
 [node name="env_light" type="Node" parent="WorldEnvironment" unique_id=1080121999]
 
@@ -228,3 +293,10 @@ shadow_enabled = true
 shadow_blur = 1.525
 distance_fade_enabled = true
 omni_range = 31.233294
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1408882394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.83296, 2.9125147, 42.37515)
+stream = ExtResource("10_3r67u")
+autoplay = true
+max_distance = 1065.63
+bus = &"car"

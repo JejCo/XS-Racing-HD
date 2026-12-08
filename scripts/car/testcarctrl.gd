@@ -267,6 +267,18 @@ var speed_kmh := 0.0
 var forward_speed := 0.0
 var boost_amount := 0.0
 var is_boosting := false
+var _pad_time := 0.0
+var _pad_accel := 0.0
+var _pad_speed_bonus := 0.0
+
+# --- Race interface (set by race_manager.gd) ---
+var is_player := true      # true keeps a lone test car drivable
+var grid_position := 0
+var can_race := true
+# An AI driver writes to these. Steering: positive = left (same as the Turn actions).
+var ai_throttle := 0.0
+var ai_brake := 0.0
+var ai_steer := 0.0
 
 # =========================================================
 # INTERNAL STATE
@@ -357,7 +369,7 @@ func _physics_process(delta: float) -> void:
     _update_grip(delta)
     _apply_aero_and_stability()
     _update_lights()
-
+    _update_pad_boost(delta)
     _update_debug_display(delta)
 
 
@@ -365,7 +377,28 @@ func _physics_process(delta: float) -> void:
 # INPUT
 # ---------------------------------------------------------
 
+## Called by the race manager: false = hold on the grid, true = go.
+func set_race_enabled(enabled: bool) -> void:
+    can_race = enabled
+
+
 func _read_input() -> void:
+    if not can_race:             # holding on the grid
+        _throttle = 0.0
+        _brake_in = 0.0
+        _handbrake = 1.0
+        _steer_input = 0.0
+        _boost_held = false
+        return
+
+    if not is_player:            # AI driver
+        _throttle = ai_throttle
+        _brake_in = ai_brake
+        _handbrake = 0.0
+        _steer_input = ai_steer
+        _boost_held = false
+        return
+
     _throttle = Input.get_action_strength(action_accelerate)
     _brake_in = Input.get_action_strength(action_brake)
     _handbrake = Input.get_action_strength(action_handbrake)
@@ -741,6 +774,17 @@ func _update_boost(delta: float) -> void:
     if not is_equal_approx(previous_amount, boost_amount):
         boost_changed.emit(boost_amount, boost_capacity)
 
+func apply_boost(accel: float, duration: float, speed_bonus_kmh: float = 40.0) -> void:
+    _pad_accel = accel 
+    _pad_time = duration
+    _pad_speed_bonus = speed_bonus_kmh
+
+func _update_pad_boost(delta: float) -> void:
+    if _pad_time <= 0.0: 
+        return 
+    _pad_time -= delta 
+    if forward_speed * 3.6 < max_speed_kmh + _pad_speed_bonus:
+        apply_central_force(global_basis.z * _pad_accel * mass)
 
 # ---------------------------------------------------------
 # AERODYNAMICS AND STABILITY

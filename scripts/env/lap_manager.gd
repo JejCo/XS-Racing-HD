@@ -47,7 +47,7 @@ func _ready() -> void:
     add_to_group("lap_manager")   # lets the HUD and race manager find this node
 
     for child in get_children():
-        if child is Area3D:
+        if child is Area3D and not child.is_in_group("boost_zone"):
             if start_finish == null:
                 start_finish = child
             else:
