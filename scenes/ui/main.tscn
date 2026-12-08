@@ -1,6 +1,27 @@
 [gd_scene format=3 uid="uid://bxsovehxjd5rd"]
 
-[ext_resource type="AudioStream" uid="uid://da28bdffw0y60" path="res://assets/sounds/car/ENGRVRB2.WAV" id="1_0ay0p"]
+[ext_resource type="AudioStream" uid="uid://cmfda6nibtkpr" path="res://assets/sounds/temp.mp3" id="1_vspwy"]
+[ext_resource type="Shader" uid="uid://b8lnewala5ii3" path="res://scripts/shader/text_fxt.gdshader" id="2_vspwy"]
+[ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="3_7n028"]
+[ext_resource type="Texture2D" uid="uid://cb2hkd6yfcn7n" path="res://assets/img/sys/logo copy.png" id="4_jvuow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aain1"]
+shader = ExtResource("2_vspwy")
+shader_parameter/top_color = Color(0.57383776, 0.58721244, 0.71875, 1)
+shader_parameter/bottom_color = Color(0.14215094, 0.14453125, 0.1420064, 1)
+shader_parameter/gradient_mix = 1.0
+shader_parameter/wave_amp = 4.14400019684
+shader_parameter/wave_freq = 1.49600007106
+shader_parameter/wave_speed = 0.842000039995
+shader_parameter/chroma_split = 6.0
+shader_parameter/scanline_density = 120.0
+shader_parameter/scanline_strength = 0.2350000111625
+shader_parameter/rim_color = Color(0, 0, 0, 0.97400004)
+shader_parameter/rim_width = 2.0350000966625
+shader_parameter/pulse_speed = 4.5890002179775
+shader_parameter/shine_color = Color(1, 1, 1, 0.286)
+shader_parameter/shine_width = 0.5
+shader_parameter/shine_speed = 0.0470000022325
 
 [node name="Control" type="Control" unique_id=370931044]
 layout_mode = 3
@@ -23,18 +44,42 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1093662533]
-stream = ExtResource("1_0ay0p")
+stream = ExtResource("1_vspwy")
 volume_db = -37.353
-bus = &"car"
+autoplay = true
+bus = &"Music"
 
-[node name="Label" type="Label" parent="." unique_id=1875640683]
+[node name="Start" type="Label" parent="." unique_id=1875640683]
+material = SubResource("ShaderMaterial_aain1")
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -346.0
+offset_top = 258.0
+offset_right = 346.0
+offset_bottom = 389.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
-text = "Imagine if fish could sing, wouldn't that be weird?"
+theme_override_fonts/font = ExtResource("3_7n028")
+theme_override_font_sizes/font_size = 100
+text = "Press Start"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1606991000]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -537.5039
+offset_top = -528.0
+offset_right = 537.5039
+offset_bottom = 528.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_jvuow")
