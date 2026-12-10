@@ -15,9 +15,9 @@ extends Node3D
 @export var player_runner_scene: PackedScene
 
 ## Node that holds the car grid Marker3D slots (your "road" node is fine, only Marker3Ds are used)
-@export var car_grid: Node3D
+@export var car_grid: Node
 ## Node that holds the foot-race slots. Leave empty to reuse the car grid.
-@export var foot_grid: Node3D
+@export var foot_grid: Node
 
 ## Height added to each slot so wheels/feet don't spawn inside the road
 @export var spawn_height := 0.5
@@ -38,6 +38,7 @@ func _ready() -> void:
     _lap_manager = get_tree().get_first_node_in_group("lap_manager")
     if _lap_manager == null:
         push_warning("RaceManager: no node in group 'lap_manager' found")
+    start_race(false)   # false = cars, true = on foot
 
 
 func start_race(on_foot: bool) -> void:
@@ -107,8 +108,7 @@ func _clear_racers() -> void:
         _lap_manager.reset_run()   # also clears registered racers
 
 
-func _get_slots(grid: Node3D) -> Array:
+func _get_slots(grid: Node) -> Array:
     var slots: Array = grid.get_children().filter(func(n): return n is Marker3D)
-    # Slot1, Slot2, ... Slot10 in the right order regardless of tree order
     slots.sort_custom(func(a, b): return String(a.name).naturalnocasecmp_to(String(b.name)) < 0)
     return slots

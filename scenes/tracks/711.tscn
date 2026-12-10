@@ -2,14 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://cjdomtx43w4ea" path="res://assets/models/tracks/711/road/road.glb" id="1_df8ny"]
 [ext_resource type="Script" uid="uid://d0cei0r05fejk" path="res://scripts/env/race_manager.gd" id="1_igs58"]
-[ext_resource type="PackedScene" uid="uid://dixjxmtkmboem" path="res://scenes/player/player.tscn" id="2_5ksrc"]
+[ext_resource type="PackedScene" uid="uid://gsc6figt1g7m" path="res://scenes/cars/dev/testcar.tscn" id="2_wece3"]
 [ext_resource type="PackedScene" uid="uid://cda8ei02gk03m" path="res://assets/models/tracks/711/scenery/scenery.glb" id="3_aa6nw"]
 [ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="4_payb6"]
 [ext_resource type="Script" uid="uid://dqj8epqr147nd" path="res://scripts/env/boost_zone.gd" id="5_sh3ij"]
 [ext_resource type="Script" uid="uid://df45e22i6cjp3" path="res://scripts/env/day_night.gd" id="5_x4p7x"]
 [ext_resource type="Shader" uid="uid://c1nos3py7c746" path="res://scripts/shader/boost_pad.gdshader" id="6_qh7fj"]
 [ext_resource type="Script" uid="uid://bxonwix7bkv8g" path="res://scripts/env/lap_manager.gd" id="6_x4p7x"]
-[ext_resource type="AudioStream" uid="uid://da28bdffw0y60" path="res://assets/sounds/car/ENGRVRB2.WAV" id="10_3r67u"]
+
+[sub_resource type="Curve3D" id="Curve3D_qh7fj"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.25803757, 1.2697755, 25.393536, 0, 0, 0, 0, 0, 0, 2.0592384, 1.2727052, 68.485016, 0, 0, 0, 0, 0, 0, 7.6912975, 1.0784646, 103.86075, 0, 0, 0, 0, 0, 0, 15.957212, 1.7196046, 119.444046, 0, 0, 0, 0, 0, 0, 26.255743, 1.7386476, 127.845474, 0, 0, 0, 0, 0, 0, 35.199203, 1.7177736, 131.23315, 0, 0, 0, 0, 0, 0, 51.731056, 1.6770021, 131.50417, 0, 0, 0, 0, 0, 0, 65.95928, 1.7006837, 125.81288, 0, 0, 0, 0, 0, 0, 75.715775, 1.6187745, 115.378845, 0, 0, 0, 0, 0, 0, 82.22011, 1.54834, 102.64119, 0, 0, 0, 0, 0, 0, 83.57518, 1.4293214, 83.53471, 0, 0, 0, 0, 0, 0, 83.429306, 1.2392751, 72.020645, 0, 0, 0, 0, 0, 0, 83.67179, 1.0969545, 46.44604, 0, 0, 0, 0, 0, 0, 82.92778, 1.3332521, -144.92828, 0, 0, 0, 0, 0, 0, 80.89517, 1.7606202, -158.07246, 0, 0, 0, 0, 0, 0, 74.93286, 1.786255, -170.6746, 0, 0, 0, 0, 0, 0, 66.93796, 1.8220216, -179.34706, 0, 0, 0, 0, 0, 0, 57.452473, 1.8448488, -184.90285, 0, 0, 0, 0, 0, 0, 43.901775, 1.8375245, -187.34196, 0, 0, 0, 0, 0, 0, 32.383686, 1.9044191, -185.58038, 0, 0, 0, 0, 0, 0, 23.575737, 1.8771974, -180.70213, 0, 0, 0, 0, 0, 0, 14.090248, 1.8260499, -170.6746, 0, 0, 0, 0, 0, 0, 8.669975, 1.8558351, -160.78261, 0, 0, 0, 0, 0, 0, 6.366356, 1.4223634, -147.50291, 0, 0, 0, 0, 0, 0, 5.68655, 1.3341066, -64.73419, 0, 0, 0, 0, 0, 0, 1.3464165, 1.2987062, -20.808893),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 26
+
+[sub_resource type="Curve" id="Curve_qh7fj"]
+_limits = [0.0, 0.84158427, 0.015463918, 1.0]
+_data = [Vector2(0.015463918, 0.049504995), 0.0, 0.0, 0, 0, Vector2(0.10824743, 0.53465354), 0.0, 0.0, 0, 0, Vector2(0.2216495, 0.84158427), 0.0, 0.0, 0, 0, Vector2(0.51030934, 0.7920793), 0.0, 0.0, 0, 0, Vector2(0.8556702, 0.6237625), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
 size = Vector3(23.699951, 7.078247, 1)
@@ -99,8 +111,11 @@ reflected_light_source = 2
 tonemap_mode = 2
 glow_enabled = true
 
-[node name="Node3D" type="Node3D" unique_id=192928931]
+[node name="Node3D" type="Node3D" unique_id=192928931 node_paths=PackedStringArray("car_grid")]
 script = ExtResource("1_igs58")
+car_scene = ExtResource("2_wece3")
+player_car_scene = ExtResource("2_wece3")
+car_grid = NodePath("Track/road/Racer")
 
 [node name="Track" type="Node" parent="." unique_id=1705345689]
 
@@ -110,25 +125,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012438774, -1.1920929e-07, 
 [node name="Racer" type="Node" parent="Track/road" unique_id=538724668]
 
 [node name="Slot1" type="Marker3D" parent="Track/road/Racer" unique_id=1466940141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.61273, 1.7602749, 35.722305)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31.06522, 1.7602749, 10.062389)
 
 [node name="Slot2" type="Marker3D" parent="Track/road/Racer" unique_id=1354504152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.61273, 1.7602749, 25.976055)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31.06522, 1.7602749, 19.80864)
 
 [node name="Slot3" type="Marker3D" parent="Track/road/Racer" unique_id=793107039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.065216, 1.7602749, 32.647285)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.612732, 1.7602749, 13.137409)
 
 [node name="Slot4" type="Marker3D" parent="Track/road/Racer" unique_id=1883865174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.065216, 1.7602749, 19.826015)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.612732, 1.7602749, 25.95868)
 
 [node name="Slot5" type="Marker3D" parent="Track/road/Racer" unique_id=1735681439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.61273, 1.7602749, 14.353519)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31.06522, 1.7602749, 31.431175)
 
 [node name="Slot6" type="Marker3D" parent="Track/road/Racer" unique_id=2018925764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.065216, 1.7602749, 8.828908)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.612732, 1.7602749, 36.955788)
+
+[node name="Path3D" type="Path3D" parent="Track/road" unique_id=1294052897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.71422, 0.14207077, 46.140835)
+curve = SubResource("Curve3D_qh7fj")
+
+[node name="VehicleBody3D" parent="Track/road" unique_id=1351597670 node_paths=PackedStringArray("ai_path") instance=ExtResource("2_wece3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.966564, 6.2689896, -24.722485)
+drivetrain = 1
+peak_torque_nm = 1075.0
+idle_rpm = 700.0
+peak_torque_rpm = 6250.0
+max_rpm = 9950.0
+low_end_torque = 0.76
+high_end_torque = 0.92
+torque_curve = SubResource("Curve_qh7fj")
+drivetrain_efficiency = 1.0
+power_multiplier = 5.0
+max_speed_kmh = 408.0
+reverse_max_speed_kmh = 119.0
+rpm_smoothing = 27.0
+engine_brake_force = 5.9
+automatic = false
+reverse_ratio = 1.5
+final_drive = 2.0
+auto_upshift_rpm = 8100.0
+auto_downshift_rpm = 4300.0
+max_steer_angle_low_speed = 35.5
+max_steer_angle_high_speed = 19.0
+steer_curve = 1.75
+steer_speed = 1.4000000000000001
+steer_return_speed = 2.3000000000000003
+brake_force = 87.0
+handbrake_force = 164.0
+abs_enabled = true
+friction_slip = 7.6
+flip_respawn_time = 0.5
+respawn_height = 1.3
+min_impact_speed = 0.5
+ai_path = NodePath("../Path3D")
 
 [node name="scenery" parent="Track" unique_id=1393536280 instance=ExtResource("3_aa6nw")]
-visible = false
 
 [node name="Triggers" type="Node" parent="." unique_id=1001749093]
 script = ExtResource("6_x4p7x")
@@ -178,9 +231,6 @@ mesh = SubResource("PlaneMesh_gdeyp")
 transform = Transform3D(-2.01648, -0.009783963, 0.00124106, -0.018171167, 0.9305108, -3.278663, 0.0072642295, -0.38829955, -7.8569326, 95.826584, -7.880176, -0.45610428)
 mesh = SubResource("PlaneMesh_gdeyp")
 
-[node name="player" parent="." unique_id=512190788 instance=ExtResource("2_5ksrc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.96811, 2.7235308, 9.066264)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=719550658]
 environment = SubResource("Environment_gdeyp")
 
@@ -192,7 +242,7 @@ time_of_day = 6.0
 paused = true
 time_scale = 2.200000000000003
 path_tilt_degrees = 4.614999999999995
-compass_offset_degrees = 104.61500000000001
+compass_offset_degrees = 104.615
 day_energy = 1.44
 ambient_night = 1.665
 milky_way_base_tilt_deg = 21.230999999999995
@@ -293,10 +343,3 @@ shadow_enabled = true
 shadow_blur = 1.525
 distance_fade_enabled = true
 omni_range = 31.233294
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1408882394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.83296, 2.9125147, 42.37515)
-stream = ExtResource("10_3r67u")
-autoplay = true
-max_distance = 1065.63
-bus = &"car"
